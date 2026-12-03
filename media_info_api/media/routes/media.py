@@ -8,15 +8,15 @@ from flask import (
     url_for,
 )
 
+from media_info_api.common.middleware import (
+    token_required,
+)
 from media_info_api.media.services.media import (
     s_media_create,
     s_media_delete,
     s_media_get,
     s_media_list,
     s_media_update,
-)
-from media_info_api.common.middleware import (
-    token_required,
 )
 
 media_bp = Blueprint("media", __name__)

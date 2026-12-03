@@ -21,7 +21,7 @@ if config.config_file_name is not None:
 from media_info_api import create_app
 from media_info_api.common.extensions import media_db
 
-app = create_app("development")
+app = create_app()
 target_metadata = media_db.metadata
 
 # other values from the config, defined by the needs of env.py,

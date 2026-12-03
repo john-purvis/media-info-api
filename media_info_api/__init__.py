@@ -7,11 +7,7 @@ from flasgger import Swagger
 from flask import Flask, jsonify
 from werkzeug.security import generate_password_hash
 
-from media_info_api.common.config import (
-    DevelopmentConfig,
-    ProductionConfig,
-    TestingConfig,
-)
+from media_info_api.common.config import get_config
 from media_info_api.common.utils import os_current_path, os_list_files
 from media_info_api.media.models.catalog import Catalog
 from media_info_api.media.models.media import Media
@@ -51,40 +47,29 @@ def create_app(config_name=None):
     media_app = Flask(__name__)
     print(f"Flask started with config        = {config_name}")
 
-    config_classes = {
-        "development": DevelopmentConfig,
-        "testing": TestingConfig,
-        "production": ProductionConfig,
-    }
-    media_app.config.from_object(config_classes[config_name])
+    media_app.config.from_object(get_config(config_name))
 
     DEBUG                      = media_app.config["DEBUG"]
     JSON_SORT_KEYS             = media_app.config["JSON_SORT_KEYS"]
     SECRET_KEY                 = media_app.config["SECRET_KEY"]
-    # Default is HS256 (can also be HS384, HS512, RS256, etc.)
     JWT_ALGORITHM              = media_app.config["JWT_ALGORITHM"]
     JWT_SECRET_KEY             = media_app.config["JWT_SECRET_KEY"]
     JWT_EXPIRATION             = media_app.config["JWT_EXPIRATION"]
-    # DATABASE                   = media_app.config["DATABASE"]
-    # DATA_BASE_PATH             = media_app.config["DATA_BASE_PATH"]
     SQLALCHEMY_DATABASE_URI    = media_app.config["SQLALCHEMY_DATABASE_URI"]
     MEDIA_BASE_PATH            = media_app.config["MEDIA_BASE_PATH"]
     media_app.json.sort_keys   = JSON_SORT_KEYS
 
-    if DEBUG:
-        print(f"Environment configured           = {config_name}")
-        print(f"    DEBUG                        = {DEBUG}")
-        print(f"    JSON_SORT_KEYS               = {JSON_SORT_KEYS}")
-        print(f"    SECRET_KEY                   = {SECRET_KEY}")
-        print(f"    JWT_ALGORITHM                = {JWT_ALGORITHM}")
-        print(f"    JWT_SECRET_KEY               = {JWT_SECRET_KEY}")
-        print(f"    JWT_EXPIRATION               = {JWT_EXPIRATION}")
-        # print(f"    DATABASE                     = {DATABASE}")
-        # print(f"    DATA_BASE_PATH               = {DATA_BASE_PATH}")
-        print(f"    SQLALCHEMY_DATABASE_URI      = {SQLALCHEMY_DATABASE_URI}")
-        print(f"    MEDIA_BASE_PATH              = {MEDIA_BASE_PATH}")
+    print(f"Environment configured           = {config_name}")
+    print(f"    DEBUG                        = {DEBUG}")
+    print(f"    JSON_SORT_KEYS               = {JSON_SORT_KEYS}")
+    print(f"    SECRET_KEY                   = {SECRET_KEY}")
+    print(f"    JWT_ALGORITHM                = {JWT_ALGORITHM}")
+    print(f"    JWT_SECRET_KEY               = {JWT_SECRET_KEY}")
+    print(f"    JWT_EXPIRATION               = {JWT_EXPIRATION}")
+    print(f"    SQLALCHEMY_DATABASE_URI      = {SQLALCHEMY_DATABASE_URI}")
+    print(f"    MEDIA_BASE_PATH              = {MEDIA_BASE_PATH}")
 
-    if DEBUG and Path("/app").exists():
+    if Path("/app").exists():
         # Running inside Docker container
         print("Current working directory:")
         os_current_path()

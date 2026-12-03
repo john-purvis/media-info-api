@@ -17,12 +17,18 @@ def s_catalog_get(current_user_id_str, current_user_is_admin, catalog_id):
         # show all catalogs if admin
         catalog = (
             Catalog.query
+            .filter(
+                Catalog.id == catalog_id
+            )
             .first()
         )
     else:
         # filter catalogs by user id if not admin
         catalog = (
             Catalog.query
+            .filter(
+                Catalog.id == catalog_id
+            )
             .filter(
                 Catalog.user_id == current_user_id
             )
@@ -36,31 +42,39 @@ def s_catalog_get(current_user_id_str, current_user_is_admin, catalog_id):
 
 def s_catalog_list(current_user_id_str, current_user_is_admin, page = 1, per_page = 10):
     # TODO: list associated media
-    # TODO: add pagination for catalogs
     current_user_id = int(current_user_id_str)
 
-    if current_user_is_admin:
-        # show all catalogs if admin
-        catalog = (
-            Catalog.query
-            .order_by(Catalog.id)
-            .all()
-        )
-    else:
-        # filter catalogs by user id if not admin
-        catalog = (
-            Catalog.query
-            .filter(
-                Catalog.user_id == current_user_id
-            )
-            .order_by(Catalog.id)
-            .all()
-        )
-    if not catalog:
-        return False, "catalog(s) not found"
+    # 1. Start with the base query
+    query = Catalog.query
 
-    return True, [catalog_to_dict(c) for c in catalog]
-    #return True, join_with_media(media_to_dict(new_media), catalog_to_dict(new_catalog))
+    # 2. Apply filter only if the user is not an admin
+    if not current_user_is_admin:
+        query = query.filter(Catalog.user_id == current_user_id)
+
+    # 3. Order and paginate instead of calling .all()
+    pagination = query.order_by(Catalog.id).paginate(
+        page=page,
+        per_page=per_page,
+        error_out=False  # Prevents 404 if page > total pages; returns empty items instead
+    )
+
+    # 4. Serialize only the current page's items
+    media = [catalog_to_dict(m) for m in pagination.items]
+
+    # 5. Return items + forward/backward pagination metadata
+    data = {
+        "media": media,
+        "page": pagination.page,
+        "per_page": pagination.per_page,
+        "total": pagination.total,
+        "pages": pagination.pages,
+        "has_prev": pagination.has_prev,
+        "prev_num": pagination.prev_num,
+        "has_next": pagination.has_next,
+        "next_num": pagination.next_num,
+    }
+
+    return True, data
 
 def s_catalog_create(current_user_id_str, current_user_is_admin, data):
     # TODO: create associated media

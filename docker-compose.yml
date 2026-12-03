@@ -13,24 +13,14 @@ services:
   api:
     build: .
     environment:
-      DEV_DATABASE_URL: postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
-      TST_DATABASE_URL: postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
-      PRD_DATABASE_URL: postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
-      DEV_MEDIA_BASE_PATH: /media-data
-      TST_MEDIA_BASE_PATH: /media-data
-      PRD_MEDIA_BASE_PATH: /media-data
+      DEBUG: True
+      DATABASE_URL: postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
+      MEDIA_BASE_PATH: /media-data
       JSON_SORT_KEYS: False
       SECRET_KEY: 2a5bcc00877c17fbfe3898838b0ad8a78749956af4d1357d1c7e7ee8ace02931
       JWT_ALGORITHM: HS256 # default is HS256 (can also be HS384, HS512, RS256, etc.)
       JWT_SECRET_KEY: 4c863ff3548a90a8bfb263e514672b2ed9f555fa60fcd5611603d328d9f6cdce
       JWT_EXPIRATION: 120   # in minutes
-      # [development]
-      DEV_DEBUG: True
-      # [testing]
-      TST_DEBUG: True
-      # [production]
-      PRD_DEBUG: False
-
     ports:
       - "5000:5000"
     depends_on:

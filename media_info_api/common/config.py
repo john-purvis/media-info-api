@@ -1,4 +1,3 @@
-# media_info_api/config.py
 import os
 from pathlib import Path
 
@@ -6,61 +5,76 @@ from pathlib import Path
 class Config:
     JSON_SORT_KEYS = os.environ.get("JSON_SORT_KEYS") == "True"
     SECRET_KEY = os.environ.get("SECRET_KEY")
-    # Default is HS256 (can also be HS384, HS512, RS256, etc.)
     JWT_ALGORITHM = os.environ.get("JWT_ALGORITHM")
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY")
     JWT_EXPIRATION = os.environ.get("JWT_EXPIRATION")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    def _build_db_uri(self, prefix: str) -> str:
+        db_url = os.getenv(f"{prefix}_DATABASE_URL")
+        if not db_url:
+            db_url = os.getenv("DATABASE_URL")
+        if db_url:
+            return db_url
+
+        db_name = os.environ.get(f"{prefix}_MEDIA_DATABASE")
+        if not db_name:
+            db_name = os.environ.get("MEDIA_DATABASE")
+        if not db_name:
+            raise RuntimeError(f"{prefix}_MEDIA_DATABASE environment variable is required")
+
+        data_base_path = Path(__file__).resolve().parents[2]
+        return f"sqlite:///{data_base_path / db_name}"
+
+    def _get_media_path(self, prefix: str) -> str:
+        path = os.environ.get(f"{prefix}_MEDIA_BASE_PATH")
+        if not path:
+            path = os.environ.get("MEDIA_BASE_PATH")
+        if not path:
+            raise RuntimeError(f"{prefix}_MEDIA_BASE_PATH environment variable is required")
+        return path
+
+    def _get_debug_mode(self, prefix: str) -> str:
+        debug = os.environ.get(f"{prefix}_DEBUG")
+        if debug is None:
+            debug = os.environ.get("DEBUG")
+            if debug is None:
+                debug = "False"
+        return debug == "True"
 
 class DevelopmentConfig(Config):
-    DEBUG = os.environ.get("DEV_DEBUG") == "True"
-    DEV_DATABASE_URL = os.getenv("DEV_DATABASE_URL")
-    if DEV_DATABASE_URL:
-        SQLALCHEMY_DATABASE_URI = DEV_DATABASE_URL
-    else:
-        db_name = os.environ.get("DEV_MEDIA_DATABASE")
-        if not db_name:
-            raise RuntimeError("DEV_MEDIA_DATABASE environment variable is required")
-        # Force absolute path to database file ignoring any crazy instance logic
-        DATA_BASE_PATH = Path(__file__).resolve().parents[2]
-        DATABASE = DATA_BASE_PATH / db_name
-        SQLALCHEMY_DATABASE_URI = f"sqlite:///{DATABASE}"
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
-    MEDIA_BASE_PATH = os.environ.get("DEV_MEDIA_BASE_PATH")
-    if not MEDIA_BASE_PATH:
-        raise RuntimeError("DEV_MEDIA_BASE_PATH environment variable is required")
+    def __init__(self):
+        self.DEBUG = self._get_debug_mode("DEV")
+        self.SQLALCHEMY_DATABASE_URI = self._build_db_uri("DEV")
+        self.MEDIA_BASE_PATH = self._get_media_path("DEV")
+
 
 class TestingConfig(Config):
-    DEBUG = os.environ.get("TST_DEBUG") == "True"
-    TST_DATABASE_URL = os.getenv("TST_DATABASE_URL")
-    if TST_DATABASE_URL:
-        SQLALCHEMY_DATABASE_URI = TST_DATABASE_URL
-    else:
-        db_name = os.environ.get("TST_MEDIA_DATABASE")
-        if not db_name:
-            raise RuntimeError("TST_MEDIA_DATABASE environment variable is required")
-        # Force absolute path to root ignoring any instance logic
-        DATA_BASE_PATH = Path(__file__).resolve().parents[2]
-        DATABASE = DATA_BASE_PATH / db_name
-        SQLALCHEMY_DATABASE_URI = f"sqlite:///{DATABASE}"
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
-    MEDIA_BASE_PATH = os.environ.get("TST_MEDIA_BASE_PATH")
-    if not MEDIA_BASE_PATH:
-        raise RuntimeError("TST_MEDIA_BASE_PATH environment variable is required")
+    def __init__(self):
+        self.DEBUG = self._get_debug_mode("TST")
+        self.SQLALCHEMY_DATABASE_URI = self._build_db_uri("TST")
+        self.MEDIA_BASE_PATH = self._get_media_path("TST")
+
 
 class ProductionConfig(Config):
-    DEBUG = os.environ.get("PRD_DEBUG") == "False"
-    PRD_DATABASE_URL = os.getenv("PRD_DATABASE_URL")
-    if PRD_DATABASE_URL:
-        SQLALCHEMY_DATABASE_URI = PRD_DATABASE_URL
-    else:
-        db_name = os.environ.get("PRD_MEDIA_DATABASE")
-        if not db_name:
-            raise RuntimeError("PRD_MEDIA_DATABASE environment variable is required")
-        # Force absolute path to root ignoring any instance logic
-        DATA_BASE_PATH = Path(__file__).resolve().parents[2]
-        DATABASE = DATA_BASE_PATH / db_name
-        SQLALCHEMY_DATABASE_URI = f"sqlite:///{DATABASE}"
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
-    MEDIA_BASE_PATH = os.environ.get("PRD_MEDIA_BASE_PATH")
-    if not MEDIA_BASE_PATH:
-        raise RuntimeError("PRD_MEDIA_BASE_PATH environment variable is required")
+    def __init__(self):
+        self.DEBUG = self._get_debug_mode("PRD")
+        self.SQLALCHEMY_DATABASE_URI = self._build_db_uri("PRD")
+        self.MEDIA_BASE_PATH = self._get_media_path("PRD")
+
+
+def get_config(env_name: str | None = None) -> Config:
+    env = (env_name or os.environ.get("FLASK_ENV", "development")).lower()
+
+    config_map = {
+        "development": DevelopmentConfig,
+        "testing": TestingConfig,
+        "production": ProductionConfig,
+    }
+
+    config_class = config_map.get(env)
+    if not config_class:
+        raise ValueError(f"Unknown environment: '{env}'. Expected development, testing, or production.")
+
+    # Only the selected class is instantiated and validated here
+    return config_class()
