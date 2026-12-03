@@ -2,7 +2,7 @@
 
 from flask import Blueprint, g, jsonify, render_template
 
-from media_info_api.middleware import (
+from media_info_api.common.middleware import (
     admin_required,
     get_revoked_tokens,
     token_required,

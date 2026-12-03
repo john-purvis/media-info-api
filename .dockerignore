@@ -1,0 +1,17 @@
+.venv
+#.env
+.env.example
+.flaskenv
+.git
+.vscode
+__pycache__
+backups
+examples
+data
+docs
+*.pyc
+*.pyo
+*.pyd
+*.sqlite
+*.sqlite3
+*.db

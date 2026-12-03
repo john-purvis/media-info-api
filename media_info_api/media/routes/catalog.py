@@ -15,7 +15,7 @@ from media_info_api.media.services.catalog import (
     s_catalog_list,
     s_catalog_update,  # noqa: F401
 )
-from media_info_api.middleware import (
+from media_info_api.common.middleware import (
     token_required,
 )
 

@@ -15,7 +15,7 @@ from media_info_api.media.services.media import (
     s_media_list,
     s_media_update,
 )
-from media_info_api.middleware import (
+from media_info_api.common.middleware import (
     token_required,
 )
 

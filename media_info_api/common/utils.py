@@ -12,6 +12,12 @@ def clear_console_ansi():
     # \033[H moves cursor to the top-left; \033[J clears the screen downward
     print("\033[H\033[J", end="")
 
+def os_list_files(path: str):
+    os.system(f"ls -la {path}" if os.name != "nt" else f"dir {path}")
+
+def os_current_path():
+    os.system("cd" if os.name == "nt" else "pwd")
+
 def create_password_hash(password: str) -> str:
     # generates password hashes for use in our database
     # and is needed to seed the user data for application prep

@@ -2,10 +2,10 @@
 
 from sqlalchemy.exc import IntegrityError  # noqa: I001
 
-from media_info_api.db import (
+from media_info_api.common.db import (
     media_to_dict,
     update_media_from_dict)
-from media_info_api.extensions import media_db
+from media_info_api.common.extensions import media_db
 from media_info_api.media.models.catalog import Catalog
 from media_info_api.media.models.media import Media
 
@@ -237,6 +237,7 @@ def s_media_delete(current_user_id_str, current_user_is_admin, media_id):
     try:
         media_db.session.commit()
     except Exception as e:  # noqa: BLE001
+         media_db.session.rollback()
          # This could happen if the database is locked
          return False, f"{e._message()}"
 

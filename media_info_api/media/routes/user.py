@@ -16,7 +16,7 @@ from media_info_api.media.services.user import (
     s_user_login,
     s_user_update,
 )
-from media_info_api.middleware import (
+from media_info_api.common.middleware import (
     admin_required,
     create_access_token,
     revoke_access_token,

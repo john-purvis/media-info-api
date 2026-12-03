@@ -4,8 +4,8 @@ from datetime import datetime
 from sqlalchemy import func
 from sqlalchemy.orm import validates
 
-from media_info_api.extensions import media_db
-from media_info_api.utils import parse_to_naive_utc
+from media_info_api.common.extensions import media_db
+from media_info_api.common.utils import parse_to_naive_utc
 
 
 class User(media_db.Model):

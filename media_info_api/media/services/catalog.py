@@ -2,8 +2,8 @@
 
 from sqlalchemy.exc import IntegrityError
 
-from media_info_api.db import catalog_to_dict, update_catalog_from_dict
-from media_info_api.extensions import media_db
+from media_info_api.common.db import catalog_to_dict, update_catalog_from_dict
+from media_info_api.common.extensions import media_db
 from media_info_api.media.models.catalog import Catalog
 from media_info_api.media.models.media import Media
 

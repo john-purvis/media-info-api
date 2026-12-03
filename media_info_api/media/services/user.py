@@ -3,10 +3,10 @@
 from sqlalchemy.exc import IntegrityError  # noqa: I001
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from media_info_api.db import (
+from media_info_api.common.db import (
     update_user_from_dict,
     user_to_dict)
-from media_info_api.extensions import media_db
+from media_info_api.common.extensions import media_db
 from media_info_api.media.models.user import User
 
 # user services =============================================================

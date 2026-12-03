@@ -31,11 +31,21 @@ media_db = SQLAlchemy(metadata=metadata)
 # only for SQLite...see _init_.py
 migrate = Migrate()
 
+# @event.listens_for(Engine, "connect")
+# def set_sqlite_pragma(dbapi_connection, connection_record):
+#   cursor = dbapi_connection.cursor()
+#   cursor.execute("PRAGMA foreign_keys=ON")
+#   cursor.close()
+
 @event.listens_for(Engine, "connect")
 def set_sqlite_pragma(dbapi_connection, connection_record):
-  cursor = dbapi_connection.cursor()
-  cursor.execute("PRAGMA foreign_keys=ON")
-  cursor.close()
+    # if not sqlite -> bail out
+    if "sqlite" not in dbapi_connection.__class__.__module__:
+        print("Not SQLite, skipping PRAGMA foreign_keys=ON")
+        return
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.close()
 
 class APIError(Exception):
     def __init__(self, code=400, name=None, message=None, details=None):

@@ -5,7 +5,11 @@ import os
 from dotenv import load_dotenv
 
 # check the environment BEFORE loading .env to prevent overriding production vars
-env = os.environ.get("APP_ENV", "development").lower()
+env = os.environ.get("APP_ENV")
+if env is None:
+    env = "development"
+    os.environ["APP_ENV"] = env
+
 if env != "production":
     load_dotenv(override=True)
 else:

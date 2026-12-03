@@ -19,7 +19,7 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 from media_info_api import create_app
-from media_info_api.extensions import media_db
+from media_info_api.common.extensions import media_db
 
 app = create_app("development")  # <- THIS makes it use media_info_api.config.DevelopmentConfig
 target_metadata = media_db.metadata

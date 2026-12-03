@@ -1,7 +1,7 @@
 # media_info_api/media/models/media.py
 
 
-from media_info_api.extensions import media_db
+from media_info_api.common.extensions import media_db
 
 
 class Media(media_db.Model):

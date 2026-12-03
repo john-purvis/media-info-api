@@ -1,6 +1,6 @@
 # media_info_api/media/services/catalog.py
 
-from media_info_api.db import (
+from media_info_api.common.db import (
     catalog_to_dict,
     join_with_media,
     media_to_dict,

@@ -1,12 +1,18 @@
 # media_info_api/__init__.py
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from flasgger import Swagger
 from flask import Flask, jsonify
 from werkzeug.security import generate_password_hash
 
-from media_info_api.config import DevelopmentConfig, ProductionConfig, TestingConfig
+from media_info_api.common.config import (
+    DevelopmentConfig,
+    ProductionConfig,
+    TestingConfig,
+)
+from media_info_api.common.utils import os_current_path, os_list_files
 from media_info_api.media.models.catalog import Catalog
 from media_info_api.media.models.media import Media
 from media_info_api.media.models.user import User
@@ -17,10 +23,24 @@ from media_info_api.media.routes.root import root_bp
 from media_info_api.media.routes.user import auth_bp, users_bp
 
 
-def create_app(config_name="development"):
-    # read the OS environment variable BEFORE loading .env
-    # APP_ENV should be set if running in 'production'
-    env = os.environ.get("APP_ENV", config_name).lower()
+def create_app(config_name=None):
+    # APP_ENV should be already set if running in 'production'
+    # or be set by run.py in development or testing.
+    env = os.environ.get("APP_ENV")
+    if env is None and config_name is None:
+        #  fail fast if both APP_ENV and config_name are not set, to avoid accidentally running in the wrong environment
+        raise RuntimeError("APP_ENV environment variable is not set")
+    elif config_name is None:
+        # this path used in production to get config_name from APP_ENV
+        config_name = env.lower()
+        if config_name not in ["development", "testing", "production"]:
+            raise RuntimeError(f"Invalid APP_ENV value: {config_name}")
+    elif config_name is not None:
+        # this path is for the CLI interface, where config_name is passed in as an argument
+        if config_name.lower() not in ["development", "testing", "production"]:
+            raise RuntimeError(f"Invalid config_name value: {config_name}")
+        # if config_name is provided, set APP_ENV to match it
+        os.environ["APP_ENV"] = config_name.lower()
 
     # only overwrite existing variables when not in production
     if env != "production":
@@ -29,8 +49,7 @@ def create_app(config_name="development"):
         load_dotenv(override=False)
 
     media_app = Flask(__name__)
-    if env != "production":
-        print("Flask started")
+    print(f"Flask started with config        = {config_name}")
 
     config_classes = {
         "development": DevelopmentConfig,
@@ -46,24 +65,35 @@ def create_app(config_name="development"):
     JWT_ALGORITHM              = media_app.config["JWT_ALGORITHM"]
     JWT_SECRET_KEY             = media_app.config["JWT_SECRET_KEY"]
     JWT_EXPIRATION             = media_app.config["JWT_EXPIRATION"]
-    DATABASE                   = media_app.config["DATABASE"]
+    # DATABASE                   = media_app.config["DATABASE"]
+    # DATA_BASE_PATH             = media_app.config["DATA_BASE_PATH"]
     SQLALCHEMY_DATABASE_URI    = media_app.config["SQLALCHEMY_DATABASE_URI"]
-    DATA_BASE_PATH             = media_app.config["DATA_BASE_PATH"]
     MEDIA_BASE_PATH            = media_app.config["MEDIA_BASE_PATH"]
     media_app.json.sort_keys   = JSON_SORT_KEYS
 
     if DEBUG:
-        print(f"Environment                      = {config_name}")
+        print(f"Environment configured           = {config_name}")
         print(f"    DEBUG                        = {DEBUG}")
         print(f"    JSON_SORT_KEYS               = {JSON_SORT_KEYS}")
         print(f"    SECRET_KEY                   = {SECRET_KEY}")
         print(f"    JWT_ALGORITHM                = {JWT_ALGORITHM}")
         print(f"    JWT_SECRET_KEY               = {JWT_SECRET_KEY}")
         print(f"    JWT_EXPIRATION               = {JWT_EXPIRATION}")
-        print(f"    DATABASE                     = {DATABASE}")
+        # print(f"    DATABASE                     = {DATABASE}")
+        # print(f"    DATA_BASE_PATH               = {DATA_BASE_PATH}")
         print(f"    SQLALCHEMY_DATABASE_URI      = {SQLALCHEMY_DATABASE_URI}")
-        print(f"    DATA_BASE_PATH               = {DATA_BASE_PATH}")
         print(f"    MEDIA_BASE_PATH              = {MEDIA_BASE_PATH}")
+
+    if DEBUG and Path("/app").exists():
+        # Running inside Docker container
+        print("Current working directory:")
+        os_current_path()
+        print("Listing /app and subdirectories:")
+        os_list_files(Path("/app"))
+        print("Listing /app/media_info_api and subdirectories:")
+        os_list_files(Path("/app") / "media_info_api")
+        print("Listing /app/media_info_api/media and subdirectories:")
+        os_list_files(Path("/app") / "media_info_api" / "media")
 
     @media_app.errorhandler(400)
     def bad_request(error):
@@ -86,7 +116,7 @@ def create_app(config_name="development"):
     if DEBUG:
         print("Custom error handlers registered")
 
-    from media_info_api.extensions import media_db, migrate
+    from media_info_api.common.extensions import media_db, migrate
     media_db.init_app(media_app)
     if DEBUG:
         print("SQLAchemy initialized")
