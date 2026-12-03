@@ -59,17 +59,19 @@ def create_app(config_name=None):
     MEDIA_BASE_PATH            = media_app.config["MEDIA_BASE_PATH"]
     media_app.json.sort_keys   = JSON_SORT_KEYS
 
+
     print(f"Environment configured           = {config_name}")
-    print(f"    DEBUG                        = {DEBUG}")
-    print(f"    JSON_SORT_KEYS               = {JSON_SORT_KEYS}")
-    print(f"    SECRET_KEY                   = {SECRET_KEY}")
-    print(f"    JWT_ALGORITHM                = {JWT_ALGORITHM}")
-    print(f"    JWT_SECRET_KEY               = {JWT_SECRET_KEY}")
-    print(f"    JWT_EXPIRATION               = {JWT_EXPIRATION}")
     print(f"    SQLALCHEMY_DATABASE_URI      = {SQLALCHEMY_DATABASE_URI}")
     print(f"    MEDIA_BASE_PATH              = {MEDIA_BASE_PATH}")
+    print(f"    JSON_SORT_KEYS               = {JSON_SORT_KEYS}")
+    print(f"    DEBUG                        = {DEBUG}")
+    if DEBUG:
+        print(f"    SECRET_KEY                   = {SECRET_KEY}")
+        print(f"    JWT_ALGORITHM                = {JWT_ALGORITHM}")
+        print(f"    JWT_SECRET_KEY               = {JWT_SECRET_KEY}")
+        print(f"    JWT_EXPIRATION               = {JWT_EXPIRATION}")
 
-    if Path("/app").exists():
+    if DEBUG and Path("/app").exists():
         # Running inside Docker container
         print("Current working directory:")
         os_current_path()

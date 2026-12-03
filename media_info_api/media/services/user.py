@@ -99,7 +99,9 @@ def s_user_create(current_user_id, current_user_is_admin, data):
             user.pop("is_admin")
     return True, user
 
-def s_user_get(current_user_id, current_user_is_admin, user_id):
+def s_user_get(current_user_id_str, current_user_is_admin, user_id):
+    current_user_id = int(current_user_id_str)
+
     if current_user_is_admin:
         user = (
             User.query
@@ -112,7 +114,7 @@ def s_user_get(current_user_id, current_user_is_admin, user_id):
         user = (
             User.query
             .filter(
-                User.id == current_user_id
+                User.id == int(current_user_id)
             )
             .first()
         )
@@ -161,11 +163,11 @@ def s_user_update(current_user_id_str, current_user_is_admin, user_id, data):
         )
     else:
         # filter user by current user id if not admin
-        if user_id == current_user_id:
+        if str(user_id) == str(current_user_id):
             user = (
                 User.query
                 .filter(
-                    User.id == current_user_id
+                    User.id == int(current_user_id)
                 )
                 .first()
             )

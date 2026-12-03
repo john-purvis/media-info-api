@@ -1,0 +1,28 @@
+media-info-api Deployment Details
+
+Render Postgres Database
+Name: render-postgres
+Version: 18
+Service ID: dpg-dc8ppiifngtc73c8cs70-a
+Hostname: dpg-dc8ppiifngtc73c8cs70-a
+Port: 5432
+Database: render_postgres_db_drxu
+Username: admin
+Password: PhJqWKe5CSgsfuegXFYTrePugRos1GUJ
+Internal Database URL: postgresql://admin:PhJqWKe5CSgsfuegXFYTrePugRos1GUJ@dpg-dc8ppiifngtc73c8cs70-a/render_postgres_db_drxu
+External Database URL: postgresql://admin:PhJqWKe5CSgsfuegXFYTrePugRos1GUJ@dpg-dc8ppiifngtc73c8cs70-a.virginia-postgres.render.com/render_postgres_db_drxu
+PSQL Command: PGPASSWORD=PhJqWKe5CSgsfuegXFYTrePugRos1GUJ psql -h dpg-dc8ppiifngtc73c8cs70-a.virginia-postgres.render.com -U admin render_postgres_db_drxu
+
+PYTHONPATH=.
+JSON_SORT_KEYS=False
+SECRET_KEY=2a5bcc00877c17fbfe3898838b0ad8a78749956af4d1357d1c7e7ee8ace02931
+JWT_ALGORITHM=HS256
+JWT_SECRET_KEY=4c863ff3548a90a8bfb263e514672b2ed9f555fa60fcd5611603d328d9f6cdce
+JWT_EXPIRATION=120
+DEBUG=True
+DATABASE_URL=postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
+MEDIA_BASE_PATH=/media-data
+APP_ENV=production
+FLASK_ENV=production
+
+https://media-info-api.onrender.com/

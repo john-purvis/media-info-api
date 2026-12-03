@@ -8,6 +8,13 @@ from flask import (
 )
 from werkzeug.security import generate_password_hash
 
+from media_info_api.common.middleware import (
+    admin_required,
+    create_access_token,
+    revoke_access_token,
+    token_accepted,
+    token_required,
+)
 from media_info_api.media.services.user import (
     s_user_create,
     s_user_delete,
@@ -15,13 +22,6 @@ from media_info_api.media.services.user import (
     s_user_list,
     s_user_login,
     s_user_update,
-)
-from media_info_api.common.middleware import (
-    admin_required,
-    create_access_token,
-    revoke_access_token,
-    token_accepted,
-    token_required,
 )
 
 auth_bp = Blueprint("auth", __name__)
@@ -222,7 +222,7 @@ def me_get():
     current_user_is_admin = g.current_user["is_admin"]
 
     success, data = s_user_get(
-        current_user_id_str, current_user_is_admin, current_user_id_str
+        current_user_id_str, current_user_is_admin, int(current_user_id_str)
     )
     if not success:
         if "not found" in data:
@@ -304,7 +304,7 @@ def me_update():
     allowed_ordered = {key: data[key] for key in allowed if key in data}
 
     success, data = s_user_update(
-        current_user_id_str, current_user_is_admin, current_user_id_str, allowed_ordered
+        current_user_id_str, current_user_is_admin, int(current_user_id_str), allowed_ordered
     )
 
     if not success:
@@ -380,6 +380,11 @@ def r_user_get(user_id):
     current_user_id_str = g.current_user["sub"]
     current_username = g.current_user["username"]  # noqa: F841
     current_user_is_admin = g.current_user["is_admin"]
+
+    if not user_id:
+        return jsonify({"error": "user_id is required"}), 400
+    if not isinstance(user_id, int):
+        return jsonify({"error": "user_id must be an integer"}), 400
 
     success, data = s_user_get(current_user_id_str, current_user_is_admin, user_id)
     if not success:
@@ -512,6 +517,11 @@ def r_user_update(user_id):
     current_username = g.current_user["username"]  # noqa: F841
     current_user_is_admin = g.current_user["is_admin"]
 
+    if not user_id:
+        return jsonify({"error": "user_id is required"}), 400
+    if not isinstance(user_id, int):
+        return jsonify({"error": "user_id must be an integer"}), 400
+
     data = request.get_json(silent=True)
     if not data:
         return jsonify({"error": "a JSON body is required"}), 400
@@ -609,6 +619,8 @@ def r_user_delete(user_id):
 
     if not user_id:
         return jsonify({"error": "nothing to delete"}), 400
+    if not isinstance(user_id, int):
+        return jsonify({"error": "user_id must be an integer"}), 400
 
     success, data = s_user_delete(current_user_id_str, current_user_is_admin, user_id)
 
