@@ -79,7 +79,6 @@ def mock_media(id: int) -> dict:
             },
             {
                 "id": 1,
-                "catalog_id": 1,
                 "user_id": 1,
                 "type": "movie",
                 "title": "The Matrix",
@@ -94,7 +93,6 @@ def mock_media(id: int) -> dict:
             },
             {
                 "id": 2,
-                "catalog_id": 2,
                 "user_id": 2,
                 "type": "movie",
                 "title": "Liger",
@@ -158,11 +156,11 @@ def mock_catalog(id: int) -> dict:
         ]
     return catalog[id]
 
-def catalog_to_dict(catalog: Catalog):
+def catalog_to_dict(catalog: Catalog, include_media=True):
     if not catalog:
         return None
 
-    return {
+    data = {
         "id": catalog.id,
         "media_id": catalog.media_id,
         "date_created": catalog.date_created,
@@ -177,6 +175,11 @@ def catalog_to_dict(catalog: Catalog):
         "path_media_img": catalog.path_media_img
     }
 
+    if include_media and catalog.media:
+        # Pass include_catalog=False so media doesn't serialize catalog again
+        data["media"] = media_to_dict(catalog.media, include_catalog=False)
+    return data
+
 def update_catalog_from_dict(catalog: Catalog, data: dict, extra_excluded: set[str] | None = None):
     excluded = {"id", "date_created"}
     if extra_excluded:
@@ -188,11 +191,11 @@ def update_catalog_from_dict(catalog: Catalog, data: dict, extra_excluded: set[s
     for key in data.keys() & valid_columns:
         setattr(catalog, key, data[key])
 
-def media_to_dict(media: Media):
+def media_to_dict(media: Media, include_catalog=True):
     if not media:
         return None
 
-    return {
+    data = {
         "id": media.id,
         "type": media.type,
         "title": media.title,
@@ -204,9 +207,15 @@ def media_to_dict(media: Media):
         "imdb_id": media.imdb_id,
         "tmdb_id": media.tmdb_id,
         "wiki_id": media.wiki_id,
-        "catalog_id": media.catalog_id,
         "user_id": media.user_id,
+        "catalog_id": media.catalog.id if media.catalog else None
     }
+
+    if include_catalog and media.catalog:
+        # Pass include_media=False so catalog doesn't serialize media again
+        data["catalog"] = catalog_to_dict(media.catalog, include_media=False)
+
+    return data
 
 def update_media_from_dict(media: Media, data: dict, extra_excluded: set[str] | None = None):
     excluded = {"id"}

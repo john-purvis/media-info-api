@@ -13,16 +13,49 @@ Internal Database URL: postgresql://admin:PhJqWKe5CSgsfuegXFYTrePugRos1GUJ@dpg-d
 External Database URL: postgresql://admin:PhJqWKe5CSgsfuegXFYTrePugRos1GUJ@dpg-dc8ppiifngtc73c8cs70-a.virginia-postgres.render.com/render_postgres_db_drxu
 PSQL Command: PGPASSWORD=PhJqWKe5CSgsfuegXFYTrePugRos1GUJ psql -h dpg-dc8ppiifngtc73c8cs70-a.virginia-postgres.render.com -U admin render_postgres_db_drxu
 
+# [common settings]
 PYTHONPATH=.
 JSON_SORT_KEYS=False
 SECRET_KEY=2a5bcc00877c17fbfe3898838b0ad8a78749956af4d1357d1c7e7ee8ace02931
 JWT_ALGORITHM=HS256
 JWT_SECRET_KEY=4c863ff3548a90a8bfb263e514672b2ed9f555fa60fcd5611603d328d9f6cdce
 JWT_EXPIRATION=120
-DEBUG=True
-DATABASE_URL=postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
-MEDIA_BASE_PATH=/media-data
-APP_ENV=production
-FLASK_ENV=production
 
-https://media-info-api.onrender.com/
+# [local settings]
+# DEBUG=True
+# APP_ENV=development
+# FLASK_ENV=development
+# MEDIA_BASE_PATH=D:\\Projects\\media-info-api\\data\\media
+# # PostgreSQL database connection URL (uncomment to use PostgreSQL instead of SQLite)
+# DATABASE_URL=postgresql+psycopg://admin:g0dM0d3@localhost:5432/media_info_db
+# # SQLite database file path (uncomment to use SQLite instead of PostgreSQL)
+# # MEDIA_DATABASE=media-info.db
+
+# [local docker settings]
+DEBUG=True
+APP_ENV=development
+FLASK_ENV=development
+MEDIA_BASE_PATH=/media-data
+# PostgreSQL database connection URL (uncomment to use PostgreSQL instead of SQLite)
+DATABASE_URL=postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
+# SQLite database file path (uncomment to use SQLite instead of PostgreSQL)
+# MEDIA_DATABASE=media-info.db
+
+# [RENDER remote docker settings]
+# DEBUG=False
+# APP_ENV=production
+# FLASK_ENV=production
+# MEDIA_BASE_PATH=/media-data
+# # PostgreSQL database connection URL (uncomment to use PostgreSQL instead of SQLite)
+# DATABASE_URL=postgresql://admin:PhJqWKe5CSgsfuegXFYTrePugRos1GUJ@dpg-dc8ppiifngtc73c8cs70-a/render_postgres_db_drxu
+# # No SQLite database fallback for production, so MEDIA_DATABASE is not set
+# MEDIA_DATABASE=
+
+Media Info API Git Hub
+    https://github.com/john-purvis/media-info-api/
+
+Render Dashboard
+    https://dashboard.render.com/
+
+Media Info API (on Render)
+    https://media-info-api.onrender.com/

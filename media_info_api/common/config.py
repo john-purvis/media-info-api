@@ -15,24 +15,36 @@ class Config:
         if not db_url:
             db_url = os.getenv("DATABASE_URL")
         if db_url:
+            print("PostgreSQL                       = True")
+            print("SQLite                           = False")
             return db_url
+        else:
+            print("PostgreSQL                       = False")
 
+        # Falback to SQLite if PostgreSQL is not configured
         db_name = os.environ.get(f"{prefix}_MEDIA_DATABASE")
         if not db_name:
             db_name = os.environ.get("MEDIA_DATABASE")
-        if not db_name:
-            raise RuntimeError(f"{prefix}_MEDIA_DATABASE environment variable is required")
 
-        data_base_path = Path(__file__).resolve().parents[2]
-        return f"sqlite:///{data_base_path / db_name}"
+        if db_name:
+            print("SQLite                           = True")
+            data_base_path = Path(__file__).resolve().parents[2]
+            return f"sqlite:///{data_base_path / db_name}"
+        else:
+            print("SQLite                           = False")
+
+        raise RuntimeError("DATABASE_URL (PostgreSQL) or MEDIA_DATABASE (SQLite) environment variable is required")
 
     def _get_media_path(self, prefix: str) -> str:
         path = os.environ.get(f"{prefix}_MEDIA_BASE_PATH")
         if not path:
             path = os.environ.get("MEDIA_BASE_PATH")
-        if not path:
-            raise RuntimeError(f"{prefix}_MEDIA_BASE_PATH environment variable is required")
-        return path
+            if path:
+                return path
+        else:
+            return path
+
+        raise RuntimeError("MEDIA_BASE_PATH environment variable is required")
 
     def _get_debug_mode(self, prefix: str) -> str:
         debug = os.environ.get(f"{prefix}_DEBUG")

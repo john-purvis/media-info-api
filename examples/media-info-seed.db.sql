@@ -1,9 +1,9 @@
 BEGIN TRANSACTION;
- INSERT INTO "users" ("id","username","password_hash","is_admin","email","phone","date_created","role") VALUES (1,'admin','scrypt:32768:8:1$5R7INDNQbky3BuU4$412d8580f60609b886942f9891f7bbba8f17271a9fffd72d7d75bed5e52dddd650cdf3f2e6a592e7a63a2c966ad382908bb7222c0855eb58722cc447d438006a','True','admin@media_info.com','5555555555','2026-11-17 06:14:02','admin'),
- (2,'erica','scrypt:32768:8:1$ZM6uOe9B6k14nGNN$b678a395cca1c960d8090719d2795d11b28a5de691dede7c24095b5daaca0c12fa2e3d79c1ba3f7979feded66c6d8e1c5fd4259fc613687c3e0c476085339aa6','False','erican@media-info.com','5554444444','2026-11-17 06:14:02','user'),
+ INSERT INTO "users" ("id","username","password_hash","is_admin","email","phone","date_created","role") VALUES (1,'admin','scrypt:32768:8:1$5R7INDNQbky3BuU4$412d8580f60609b886942f9891f7bbba8f17271a9fffd72d7d75bed5e52dddd650cdf3f2e6a592e7a63a2c966ad382908bb7222c0855eb58722cc447d438006a',1,'admin@media_info.com','5555555555','2026-11-17 06:14:02','admin'),
+ (2,'erica','scrypt:32768:8:1$ZM6uOe9B6k14nGNN$b678a395cca1c960d8090719d2795d11b28a5de691dede7c24095b5daaca0c12fa2e3d79c1ba3f7979feded66c6d8e1c5fd4259fc613687c3e0c476085339aa6',0,'erican@media-info.com','5554444444','2026-11-17 06:14:02','user'),
  (3,'jerry','scrypt:32768:8:1$ZM6uOe9B6k14nGNN$b678a395cca1c960d8090719d2795d11b28a5de691dede7c24095b5daaca0c12fa2e3d79c1ba3f7979feded66c6d8e1c5fd4259fc613687c3e0c476085339aa6',0,'awesome_jerry@media-info.com','2325688989','2026-11-17 06:14:02','user'),
  (4,'mary','scrypt:32768:8:1$Ms3gSQg8zqcLa8HG$05706aa6877ff5fdfac8a7bbdb411a07579592e5014cb518c35645a587ba2f987ea656b0df998038796fa5df98720562b41fe3ede1e07d524c9b8e3f1dc92f0d',0,'mary@mediainfo.com','5658992323','2026-11-17 18:43:07','user'),
- (6,'jack','scrypt:32768:8:1$ksRRnsTMLJ7b2n0H$5eafccab6b8ca0a69e12f1fadf675074791845b2379844f307417f93b8bd217c645a83e1bdef8cc5d2765479ce8c45a1d20d1fc5c922b3abdede3fa9d08d3524','true','jack@gmail.com','5556623232','2026-11-19 14:07:00','user'),
+ (6,'jack','scrypt:32768:8:1$ksRRnsTMLJ7b2n0H$5eafccab6b8ca0a69e12f1fadf675074791845b2379844f307417f93b8bd217c645a83e1bdef8cc5d2765479ce8c45a1d20d1fc5c922b3abdede3fa9d08d3524',1,'jack@gmail.com','5556623232','2026-11-19 14:07:00','user'),
  (7,'patty','scrypt:32768:8:1$tMeK3RwWjcbuAFqu$6a290f6ab82692bb9543adefc6b0819cc6fbac423ca5e572db823d48a2207c26f5c5b6dd6f1e2b1d9097cdb0b96f6f337def58a1da6aef72a0fcad576447faca',0,'pat@at-pat-tat.com','1236548899','2026-11-20 00:07:29','user'),
  (8,'shelltest','x',0,'shelltest@example.com',NULL,'2026-11-24 02:56:03','user');
 

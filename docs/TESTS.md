@@ -992,3 +992,769 @@ $ curl -X GET "http://127.0.0.1:5000/media?page=<last_page+1>&per_page=5" -H "ac
 
     curl -X GET "http://127.0.0.1:5000/media?page=2&per_page=3" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYzQ3NTA4ZjMtZDM3YS00OGE0LWJmZWUtNGNmM2FiYjNhNmIyIiwiaWF0IjoxNzk1ODUzNDM5LCJleHAiOjE3OTU4NjA2MzksInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJpc19hZG1pbiI6dHJ1ZX0.Ikm9xccg9XFzhILM6MsfzuNOcRMvb_JesokEuWZ7JHI"
     {"media":[{"id":4,"type":"movie","title":"The Dark Knight","year":2008,"duration":9120,"certificate":"PG-13","genres":"Action, Crime, Drama","description":"When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.","imdb_id":"tt0468569","tmdb_id":"155-the-dark-knight","wiki_id":"The_Dark_Knight","catalog_id":4,"user_id":1},{"id":5,"type":"movie","title":"Interstellar","year":2014,"duration":10140,"certificate":"PG-13","genres":"Adventure, Drama, Sci-Fi","description":"A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.","imdb_id":"tt0816692","tmdb_id":"157336-interstellar","wiki_id":"Interstellar_(film)","catalog_id":5,"user_id":2},{"id":6,"type":"movie","title":"Pulp Fiction","year":1994,"duration":9240,"certificate":"R","genres":"Crime, Drama","description":"The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.","imdb_id":"tt0110912","tmdb_id":"680-pulp-fiction","wiki_id":"Pulp_Fiction","catalog_id":6,"user_id":1}],"page":2,"per_page":3,"total":53,"pages":18,"has_prev":true,"prev_num":1,"has_next":true,"next_num":3,"prev_url":"/media?page=1&per_page=3","next_url":"/media?page=3&per_page=3"}
+
+
+# Tests after Render Deployment
+  Local URL:  http://127.0.0.1:5000
+    Local Admin  User: admin / g0dM0d3
+    Local Admin Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiMDlkNDU5YzAtMzExZC00MjIxLTlkNjYtZTY2MjBjMjRlODhmIiwiaWF0IjoxNzk2MzU1NzA3LCJleHAiOjE3OTYzNjI5MDcsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJpc19hZG1pbiI6dHJ1ZX0.Zuvi1GyJUi8yCMvbsdKDlLINYzm7DyHhp55pFyIjWtM
+
+    Local Non-Admin  User A: erica / Pa55w0rd
+    Local Non-Admin Token A: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiM2U0OGI4NzYtZDhmZi00YjUzLTlmOGUtODA3ZDA1MWFlOTliIiwiaWF0IjoxNzk2MzU1ODQwLCJleHAiOjE3OTYzNjMwNDAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.PUjYCJEXAZOt5sIuXLzcbXpFm4zxE7IJ-g8IC-IVIXw
+
+    Local Non-Admin  User B: jerry / Pa55w0rd
+    Local Non-Admin Token B: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiZmE5N2ZmNTItNGJhYy00Y2YwLWIwNWItNmJiOGJjMzU4NzZiIiwiaWF0IjoxNzk2MzU4NzAyLCJleHAiOjE3OTYzNjU5MDIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.w7FJFjp0HTjdyNCaiNjZnPxIoVSO-dcLxNoWLCOEmUA
+
+
+  Render URL: https://media-info-api.onrender.com
+    Render Admin  User: admin / g0dM0d3
+    Render Admin Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiN2YyNTI5ZjMtNjZlNS00NDQ5LThhYTYtN2RlNjlkOWUyOGNiIiwiaWF0IjoxNzk2MzU1MzU5LCJleHAiOjE3OTYzNjI1NTksInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJpc19hZG1pbiI6dHJ1ZX0.Iq-fn-aUgDSMrB_sJ2auXSVTEmDcaQn11SUjo2TPG08
+
+    Render Non-Admin  User A: erica / Pa55w0rd
+    Render Non-Admin Token A: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiNzM1NTkwNDEtODhkMy00Mjc3LTk0NTItNTlkMmIxZDBkY2E1IiwiaWF0IjoxNzk2MzU1NDgwLCJleHAiOjE3OTYzNjI2ODAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.24lE3lbV210OYXg5XRMAghsFI6UhvxrZ6N7X-m_YEEA
+
+    Render Non-Admin  User B: jerry / Pa55w0rd
+    Render Non-Admin Token B: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiNzViMTE2NzUtNjEyZS00NzY1LTk2MTktOGU1MGYyY2FjOWNjIiwiaWF0IjoxNzk2MzU4NTEyLCJleHAiOjE3OTYzNjU3MTIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.H7DRx5FfnzGPWK9hTMdTfTkheHi_3llB423-q_UjWdA
+
+
+Ownership + authorization (User B vs User A’s resource)
+  Get resource owned by User A as User A:
+    o	GET /<resource>/:id
+    o	Expect: 200 and resource shape
+    curl -i -X GET "http://127.0.0.1:5000/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiM2U0OGI4NzYtZDhmZi00YjUzLTlmOGUtODA3ZDA1MWFlOTliIiwiaWF0IjoxNzk2MzU1ODQwLCJleHAiOjE3OTYzNjMwNDAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.PUjYCJEXAZOt5sIuXLzcbXpFm4zxE7IJ-g8IC-IVIXw"
+    HTTP/1.1 200 OK
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 03:58:27 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 478
+
+    {
+      "id": 12,
+      "type": "movie",
+      "title": "Spirited Away",
+      "year": 2001,
+      "duration": 7500,
+      "certificate": "PG",
+      "genres": "Animation, Adventure, Family",
+      "description": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.",
+      "imdb_id": "tt0245429",
+      "tmdb_id": "129-spirited-away",
+      "wiki_id": "Spirited_Away",
+      "catalog_id": 12,
+      "user_id": 2
+    }
+
+
+
+    curl -i -X GET "https://media-info-api.onrender.com/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiNzM1NTkwNDEtODhkMy00Mjc3LTk0NTItNTlkMmIxZDBkY2E1IiwiaWF0IjoxNzk2MzU1NDgwLCJleHAiOjE3OTYzNjI2ODAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.24lE3lbV210OYXg5XRMAghsFI6UhvxrZ6N7X-m_YEEA"
+    HTTP/1.1 200 OK
+    Date: Fri, 04 Dec 2026 03:56:38 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: 30f69644-8a27-48db
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a647e1e67e73abe7-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "id": 12,
+      "type": "movie",
+      "title": "Spirited Away",
+      "year": 2001,
+      "duration": 7500,
+      "certificate": "PG",
+      "genres": "Animation, Adventure, Family",
+      "description": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.",
+      "imdb_id": "tt0245429",
+      "tmdb_id": "129-spirited-away",
+      "wiki_id": "Spirited_Away",
+      "catalog_id": 12,
+      "user_id": 2
+    }
+
+
+  Get resource owned by User A as User B:
+    o	GET /<resource>/:id
+    o	Expect: 404 and error status/shape (NOT 403 by design to not leak information)
+    curl -i -X GET "http://127.0.0.1:5000/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiNzViMTE2NzUtNjEyZS00NzY1LTk2MTktOGU1MGYyY2FjOWNjIiwiaWF0IjoxNzk2MzU4NTEyLCJleHAiOjE3OTYzNjU3MTIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.H7DRx5FfnzGPWK9hTMdTfTkheHi_3llB423-q_UjWdA"
+    HTTP/1.1 404 NOT FOUND
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 05:11:19 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 33
+
+    {
+      "error": "media not found"
+    }
+
+    curl -i -X GET "https://media-info-api.onrender.com/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiNzViMTE2NzUtNjEyZS00NzY1LTk2MTktOGU1MGYyY2FjOWNjIiwiaWF0IjoxNzk2MzU4NTEyLCJleHAiOjE3OTYzNjU3MTIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.H7DRx5FfnzGPWK9hTMdTfTkheHi_3llB423-q_UjWdA"
+    HTTP/1.1 404 Not Found
+    Date: Fri, 04 Dec 2026 04:30:49 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: e2cc8b4c-cb8e-4607
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a64813f40c9d9e70-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "error": "media not found"
+    }
+
+
+  Update resource owned by User A as User B:
+    o	PUT/PATCH /<resource>/:id
+    o	Expect: 404 and error status/shape (NOT 403 by design to not leak information)
+    curl -i -X PATCH "http://127.0.0.1:5000/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiNzViMTE2NzUtNjEyZS00NzY1LTk2MTktOGU1MGYyY2FjOWNjIiwiaWF0IjoxNzk2MzU4NTEyLCJleHAiOjE3OTYzNjU3MTIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.H7DRx5FfnzGPWK9hTMdTfTkheHi_3llB423-q_UjWdA" -H "Content-Type: application/json" -d "{ \"year\": 1999}"
+    HTTP/1.1 404 NOT FOUND
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 05:05:10 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 33
+
+    {
+      "error": "media not found"
+    }
+
+    curl -i -X PATCH "https://media-info-api.onrender.com/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiNzViMTE2NzUtNjEyZS00NzY1LTk2MTktOGU1MGYyY2FjOWNjIiwiaWF0IjoxNzk2MzU4NTEyLCJleHAiOjE3OTYzNjU3MTIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.H7DRx5FfnzGPWK9hTMdTfTkheHi_3llB423-q_UjWdA" -H "Content-Type: application/json" -d "{ \"year\": 1999}"
+    HTTP/1.1 404 Not Found
+    Date: Fri, 04 Dec 2026 04:56:21 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: d456816b-44b0-4365
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a648395ceaa738a4-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "error": "media not found"
+    }
+
+
+  Delete resource owned by User A as User B:
+    o	DELETE /<resource>/:id
+    o	Expect: 404 and error status/shape (NOT 403 by design to not leak information)
+    curl -i -X DELETE "http://127.0.0.1:5000/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiNzViMTE2NzUtNjEyZS00NzY1LTk2MTktOGU1MGYyY2FjOWNjIiwiaWF0IjoxNzk2MzU4NTEyLCJleHAiOjE3OTYzNjU3MTIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.H7DRx5FfnzGPWK9hTMdTfTkheHi_3llB423-q_UjWdA"
+    HTTP/1.1 404 NOT FOUND
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 05:03:28 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 33
+
+    {
+      "error": "media not found"
+    }
+
+    curl -i -X DELETE "https://media-info-api.onrender.com/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwianRpIjoiNzViMTE2NzUtNjEyZS00NzY1LTk2MTktOGU1MGYyY2FjOWNjIiwiaWF0IjoxNzk2MzU4NTEyLCJleHAiOjE3OTYzNjU3MTIsInVzZXJuYW1lIjoiamVycnkiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.H7DRx5FfnzGPWK9hTMdTfTkheHi_3llB423-q_UjWdA"
+    HTTP/1.1 404 Not Found
+    Date: Fri, 04 Dec 2026 04:58:26 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: 26aba333-4b30-4682
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a6483c6dbb3e5949-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "error": "media not found"
+    }
+
+
+
+  Get resource that really doesn't exit
+    o	GET /<resource>/:id (where the resource id does not exist)
+    o	Expect: 404 and error status/shape
+    curl -i -X GET "http://127.0.0.1:5000/media/999" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiM2U0OGI4NzYtZDhmZi00YjUzLTlmOGUtODA3ZDA1MWFlOTliIiwiaWF0IjoxNzk2MzU1ODQwLCJleHAiOjE3OTYzNjMwNDAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.PUjYCJEXAZOt5sIuXLzcbXpFm4zxE7IJ-g8IC-IVIXw"
+    HTTP/1.1 404 NOT FOUND
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 04:03:14 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 33
+
+    {
+      "error": "media not found"
+    }
+
+
+    curl -i -X GET "https://media-info-api.onrender.com/media/999" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiNzM1NTkwNDEtODhkMy00Mjc3LTk0NTItNTlkMmIxZDBkY2E1IiwiaWF0IjoxNzk2MzU1NDgwLCJleHAiOjE3OTYzNjI2ODAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.24lE3lbV210OYXg5XRMAghsFI6UhvxrZ6N7X-m_YEEA"
+    HTTP/1.1 404 Not Found
+    Date: Fri, 04 Dec 2026 03:58:11 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: de9236a8-ff31-4055
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a647e42ad815e87d-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "error": "media not found"
+    }
+
+
+
+Admin-only route
+  As Admin user:
+    o	Call the route, show success.
+    curl -i -X GET "http://127.0.0.1:5000/admin/stats" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiMDlkNDU5YzAtMzExZC00MjIxLTlkNjYtZTY2MjBjMjRlODhmIiwiaWF0IjoxNzk2MzU1NzA3LCJleHAiOjE3OTYzNjI5MDcsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJpc19hZG1pbiI6dHJ1ZX0.Zuvi1GyJUi8yCMvbsdKDlLINYzm7DyHhp55pFyIjWtM"
+    HTTP/1.1 200 OK
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 03:50:26 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 123
+
+    {
+      "username": "admin",
+      "admin_id": "1",
+      "jti": "09d459c0-311d-4221-9d66-e6620c24e88f",
+      "revoked_tokens_count": 0
+    }
+
+
+    curl -i -X GET "https://media-info-api.onrender.com/admin/stats" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiN2YyNTI5ZjMtNjZlNS00NDQ5LThhYTYtN2RlNjlkOWUyOGNiIiwiaWF0IjoxNzk2MzU1MzU5LCJleHAiOjE3OTYzNjI1NTksInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJpc19hZG1pbiI6dHJ1ZX0.Iq-fn-aUgDSMrB_sJ2auXSVTEmDcaQn11SUjo2TPG08"
+    HTTP/1.1 200 OK
+    Date: Fri, 04 Dec 2026 03:46:45 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: 736466d7-7c8d-476f
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a647d368dd0d72cc-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "username": "admin",
+      "admin_id": "1",
+      "jti": "7f2529f3-66e5-4449-8aa6-7de69d9e28cb",
+      "revoked_tokens_count": 0
+    }
+
+
+Admin-only route
+  As Non-admin: User A cannot access admin route
+    o	Call the same route, show failure:
+    curl -i -X GET "http://127.0.0.1:5000/admin/stats" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiM2U0OGI4NzYtZDhmZi00YjUzLTlmOGUtODA3ZDA1MWFlOTliIiwiaWF0IjoxNzk2MzU1ODQwLCJleHAiOjE3OTYzNjMwNDAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.PUjYCJEXAZOt5sIuXLzcbXpFm4zxE7IJ-g8IC-IVIXw"
+    HTTP/1.1 403 FORBIDDEN
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 03:51:25 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 46
+
+    {
+      "error": "elevated privileges required"
+    }
+
+    curl -i -X GET "https://media-info-api.onrender.com/admin/stats" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiNzM1NTkwNDEtODhkMy00Mjc3LTk0NTItNTlkMmIxZDBkY2E1IiwiaWF0IjoxNzk2MzU1NDgwLCJleHAiOjE3OTYzNjI2ODAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.24lE3lbV210OYXg5XRMAghsFI6UhvxrZ6N7X-m_YEEA"
+    HTTP/1.1 403 Forbidden
+    Date: Fri, 04 Dec 2026 03:47:25 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: 4a8b4ba0-7172-4c4f
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a647d4667d787048-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "error": "elevated privileges required"
+    }
+
+
+Paginated list endpoint
+  curl -i -X GET "http://127.0.0.1:5000/media?page=1&per_page=3" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiM2U0OGI4NzYtZDhmZi00YjUzLTlmOGUtODA3ZDA1MWFlOTliIiwiaWF0IjoxNzk2MzU1ODQwLCJleHAiOjE3OTYzNjMwNDAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.PUjYCJEXAZOt5sIuXLzcbXpFm4zxE7IJ-g8IC-IVIXw"
+  HTTP/1.1 200 OK
+  Server: gunicorn
+  Date: Fri, 04 Dec 2026 03:53:04 GMT
+  Connection: close
+  Content-Type: application/json
+  Content-Length: 1790
+  {
+    "media": [
+      {
+        "id": 2,
+        "type": "movie",
+        "title": "Liger",
+        "year": 2021,
+        "duration": 8400,
+        "certificate": "PG-13",
+        "genres": "Action, Drama, Romance",
+        "description": "A story about martial arts, dreams and star crossed lovers. Liger is an MMA fighter who trains hard and rises up the ranks with one goal in mind, to fight like his idol, world renowned MMA fighter Mark Anderson and get noticed by him.",
+        "imdb_id": "tt4435072",
+        "tmdb_id": "787163",
+        "wiki_id": "Liger",
+        "catalog_id": 2,
+        "user_id": 2
+      },
+      {
+        "id": 5,
+        "type": "movie",
+        "title": "Interstellar",
+        "year": 2014,
+        "duration": 10140,
+        "certificate": "PG-13",
+        "genres": "Adventure, Drama, Sci-Fi",
+        "description": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+        "imdb_id": "tt0816692",
+        "tmdb_id": "157336-interstellar",
+        "wiki_id": "Interstellar_(film)",
+        "catalog_id": 5,
+        "user_id": 2
+      },
+      {
+        "id": 7,
+        "type": "movie",
+        "title": "The Shawshank Redemption",
+        "year": 1994,
+        "duration": 8520,
+        "certificate": "R",
+        "genres": "Drama",
+        "description": "Over the course of several years, two convicts form a friendship, seeking consolation and, eventually, redemption through basic compassion.",
+        "imdb_id": "tt0111161",
+        "tmdb_id": "278-the-shawshank-redemption",
+        "wiki_id": "The_Shawshank_Redemption",
+        "catalog_id": 7,
+        "user_id": 2
+      }
+    ],
+    "page": 1,
+    "per_page": 3,
+    "total": 18,
+    "pages": 6,
+    "has_prev": false,
+    "prev_num": null,
+    "has_next": true,
+    "next_num": 2,
+    "prev_url": null,
+    "next_url": "/media?page=2&per_page=3"
+  }
+
+
+  curl -i -X GET "https://media-info-api.onrender.com/media?page=1&per_page=3" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiNzM1NTkwNDEtODhkMy00Mjc3LTk0NTItNTlkMmIxZDBkY2E1IiwiaWF0IjoxNzk2MzU1NDgwLCJleHAiOjE3OTYzNjI2ODAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.24lE3lbV210OYXg5XRMAghsFI6UhvxrZ6N7X-m_YEEA"
+  HTTP/1.1 200 OK
+  Date: Fri, 04 Dec 2026 03:50:03 GMT
+  Content-Type: application/json
+  Transfer-Encoding: chunked
+  Connection: keep-alive
+  rndr-id: 2a59eea9-01fd-4ac9
+  Server: cloudflare
+  vary: Accept-Encoding
+  x-render-origin-server: gunicorn
+  cf-cache-status: DYNAMIC
+  CF-RAY: a647d8422b20de70-IAD
+  alt-svc: h3=":443"; ma=86400
+  {
+    "media": [
+      {
+        "id": 2,
+        "type": "movie",
+        "title": "Liger",
+        "year": 2021,
+        "duration": 8400,
+        "certificate": "PG-13",
+        "genres": "Action, Drama, Romance",
+        "description": "A story about martial arts, dreams and star crossed lovers. Liger is an MMA fighter who trains hard and rises up the ranks with one goal in mind, to fight like his idol, world renowned MMA fighter Mark Anderson and get noticed by him.",
+        "imdb_id": "tt4435072",
+        "tmdb_id": "787163",
+        "wiki_id": "Liger",
+        "catalog_id": 2,
+        "user_id": 2
+      },
+      {
+        "id": 5,
+        "type": "movie",
+        "title": "Interstellar",
+        "year": 2014,
+        "duration": 10140,
+        "certificate": "PG-13",
+        "genres": "Adventure, Drama, Sci-Fi",
+        "description": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+        "imdb_id": "tt0816692",
+        "tmdb_id": "157336-interstellar",
+        "wiki_id": "Interstellar_(film)",
+        "catalog_id": 5,
+        "user_id": 2
+      },
+      {
+        "id": 7,
+        "type": "movie",
+        "title": "The Shawshank Redemption",
+        "year": 1994,
+        "duration": 8520,
+        "certificate": "R",
+        "genres": "Drama",
+        "description": "Over the course of several years, two convicts form a friendship, seeking consolation and, eventually, redemption through basic compassion.",
+        "imdb_id": "tt0111161",
+        "tmdb_id": "278-the-shawshank-redemption",
+        "wiki_id": "The_Shawshank_Redemption",
+        "catalog_id": 7,
+        "user_id": 2
+      }
+    ],
+    "page": 1,
+    "per_page": 3,
+    "total": 18,
+    "pages": 6,
+    "has_prev": false,
+    "prev_num": null,
+    "has_next": true,
+    "next_num": 2,
+    "prev_url": null,
+    "next_url": "/media?page=2&per_page=3"
+  }
+
+
+  curl -i -X GET "http://127.0.0.1:5000/media?page=2&per_page=3" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiM2U0OGI4NzYtZDhmZi00YjUzLTlmOGUtODA3ZDA1MWFlOTliIiwiaWF0IjoxNzk2MzU1ODQwLCJleHAiOjE3OTYzNjMwNDAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.PUjYCJEXAZOt5sIuXLzcbXpFm4zxE7IJ-g8IC-IVIXw"
+  HTTP/1.1 200 OK
+  Server: gunicorn
+  Date: Fri, 04 Dec 2026 03:53:39 GMT
+  Connection: close
+  Content-Type: application/json
+  Content-Length: 1804
+  {
+    "media": [
+      {
+        "id": 12,
+        "type": "movie",
+        "title": "Spirited Away",
+        "year": 2001,
+        "duration": 7500,
+        "certificate": "PG",
+        "genres": "Animation, Adventure, Family",
+        "description": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.",
+        "imdb_id": "tt0245429",
+        "tmdb_id": "129-spirited-away",
+        "wiki_id": "Spirited_Away",
+        "catalog_id": 12,
+        "user_id": 2
+      },
+      {
+        "id": 14,
+        "type": "movie",
+        "title": "Gladiator",
+        "year": 2000,
+        "duration": 9300,
+        "certificate": "R",
+        "genres": "Action, Adventure, Drama",
+        "description": "A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.",
+        "imdb_id": "tt0172495",
+        "tmdb_id": "98-gladiator",
+        "wiki_id": "Gladiator_(2000_film)",
+        "catalog_id": 14,
+        "user_id": 2
+      },
+      {
+        "id": 18,
+        "type": "movie",
+        "title": "Blade Runner 2049",
+        "year": 2017,
+        "duration": 9840,
+        "certificate": "R",
+        "genres": "Action, Drama, Mystery",
+        "description": "Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.",
+        "imdb_id": "tt1856101",
+        "tmdb_id": "335984-blade-runner-2049",
+        "wiki_id": "Blade_Runner_2049",
+        "catalog_id": 18,
+        "user_id": 2
+      }
+    ],
+    "page": 2,
+    "per_page": 3,
+    "total": 18,
+    "pages": 6,
+    "has_prev": true,
+    "prev_num": 1,
+    "has_next": true,
+    "next_num": 3,
+    "prev_url": "/media?page=1&per_page=3",
+    "next_url": "/media?page=3&per_page=3"
+  }
+
+
+  curl -i -X GET "https://media-info-api.onrender.com/media?page=2&per_page=3" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiNzM1NTkwNDEtODhkMy00Mjc3LTk0NTItNTlkMmIxZDBkY2E1IiwiaWF0IjoxNzk2MzU1NDgwLCJleHAiOjE3OTYzNjI2ODAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.24lE3lbV210OYXg5XRMAghsFI6UhvxrZ6N7X-m_YEEA"
+  HTTP/1.1 200 OK
+  Date: Fri, 04 Dec 2026 03:50:38 GMT
+  Content-Type: application/json
+  Transfer-Encoding: chunked
+  Connection: keep-alive
+  rndr-id: 08307040-c094-4d40
+  Server: cloudflare
+  vary: Accept-Encoding
+  x-render-origin-server: gunicorn
+  cf-cache-status: DYNAMIC
+  CF-RAY: a647d91d18673f01-IAD
+  alt-svc: h3=":443"; ma=86400
+  {
+    "media": [
+      {
+        "id": 12,
+        "type": "movie",
+        "title": "Spirited Away",
+        "year": 2001,
+        "duration": 7500,
+        "certificate": "PG",
+        "genres": "Animation, Adventure, Family",
+        "description": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.",
+        "imdb_id": "tt0245429",
+        "tmdb_id": "129-spirited-away",
+        "wiki_id": "Spirited_Away",
+        "catalog_id": 12,
+        "user_id": 2
+      },
+      {
+        "id": 14,
+        "type": "movie",
+        "title": "Gladiator",
+        "year": 2000,
+        "duration": 9300,
+        "certificate": "R",
+        "genres": "Action, Adventure, Drama",
+        "description": "A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.",
+        "imdb_id": "tt0172495",
+        "tmdb_id": "98-gladiator",
+        "wiki_id": "Gladiator_(2000_film)",
+        "catalog_id": 14,
+        "user_id": 2
+      },
+      {
+        "id": 18,
+        "type": "movie",
+        "title": "Blade Runner 2049",
+        "year": 2017,
+        "duration": 9840,
+        "certificate": "R",
+        "genres": "Action, Drama, Mystery",
+        "description": "Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.",
+        "imdb_id": "tt1856101",
+        "tmdb_id": "335984-blade-runner-2049",
+        "wiki_id": "Blade_Runner_2049",
+        "catalog_id": 18,
+        "user_id": 2
+      }
+    ],
+    "page": 2,
+    "per_page": 3,
+    "total": 18,
+    "pages": 6,
+    "has_prev": true,
+    "prev_num": 1,
+    "has_next": true,
+    "next_num": 3,
+    "prev_url": "/media?page=1&per_page=3",
+    "next_url": "/media?page=3&per_page=3"
+  }
+
+
+  Invalid Token
+    o	GET /<resource>/:id with invalid auth token
+    o	Expect: 401 and error status/shape
+
+    curl -i -X GET "http://127.0.0.1:5000/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiNzM1NTkwNDEtODhkMy00Mjc3LTk0NTItNTlkMmIxZDBkY2E1IiwiaWF0IjoxNzk2MzU1NDgwLCJleHAiOjE3OTYzNjI2ODAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.24lE3lbV210OYXg5XRMAghsFI6UhvxrZ6N7X-m_YEE"
+    HTTP/1.1 401 UNAUTHORIZED
+    Server: gunicorn
+    Date: Fri, 04 Dec 2026 04:11:59 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 31
+
+    {
+      "error": "invalid token"
+    }
+
+
+    curl -i -X GET "https://media-info-api.onrender.com/media/12" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiM2U0OGI4NzYtZDhmZi00YjUzLTlmOGUtODA3ZDA1MWFlOTliIiwiaWF0IjoxNzk2MzU1ODQwLCJleHAiOjE3OTYzNjMwNDAsInVzZXJuYW1lIjoiZXJpY2EiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.PUjYCJEXAZOt5sIuXLzcbXpFm4zxE7IJ-g8IC-IVIX"
+    HTTP/1.1 401 Unauthorized
+    Date: Fri, 04 Dec 2026 04:06:56 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: 305f9971-ac02-4f6a
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a647f0f8bf39c9fe-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "error": "invalid token"
+    }
+
+
+  Missing Token
+      o	GET /<resource>/:id with missing auth token
+      o	Expect: 401 and error status/shape
+
+      curl -i -X GET "http://127.0.0.1:5000/media/12" -H "accept: application/json"
+      HTTP/1.1 401 UNAUTHORIZED
+      Server: gunicorn
+      Date: Fri, 04 Dec 2026 04:12:50 GMT
+      Connection: close
+      Content-Type: application/json
+      Content-Length: 59
+
+      {
+        "error": "missing or malformed authorization header"
+      }
+
+
+      curl -i -X GET "https://media-info-api.onrender.com/media/12" -H "accept: application/json"
+      HTTP/1.1 401 Unauthorized
+      Date: Fri, 04 Dec 2026 04:09:25 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      rndr-id: 4dd5060b-6f0c-4a6a
+      Server: cloudflare
+      vary: Accept-Encoding
+      x-render-origin-server: gunicorn
+      cf-cache-status: DYNAMIC
+      CF-RAY: a647f49c4c93e605-IAD
+      alt-svc: h3=":443"; ma=86400
+
+      {
+        "error": "missing or malformed authorization header"
+      }
+
+
+1.	Registration – POST /auth/register (or your route)
+
+    curl -i -s -X POST "http://127.0.0.1:5000/register" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"melinda\", \"password\": \"winston\", \"email\": \"melinda@gmail.com\", \"phone\": \"5556664444\"}"
+    HTTP/1.1 201 CREATED
+    Server: Werkzeug/3.1.9 Python/3.14.8
+    Date: Sat, 05 Dec 2026 02:30:31 GMT
+    Content-Type: application/json
+    Content-Length: 140
+    Connection: close
+
+    {"id":9,"username":"melinda","role":"user","email":"melinda@gmail.com","phone":"5556664444","date_created":"Sat, 05 Dec 2026 02:30:27 GMT"}
+
+
+
+    curl -i -s -X POST "https://media-info-api.onrender.com/register" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"melinda\", \"password\": \"winston\", \"email\": \"melinda@gmail.com\", \"phone\": \"5556664444\"}"
+
+
+
+
+2.	Login – POST /auth/login
+
+    curl -i -s -X POST "http://127.0.0.1:5000/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"melinda\", \"password\": \"winston\"}"
+    HTTP/1.1 200 OK
+    Server: Werkzeug/3.1.9 Python/3.14.8
+    Date: Sat, 05 Dec 2026 02:32:05 GMT
+    Content-Type: application/json
+    Content-Length: 291
+    Connection: close
+
+    {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5IiwianRpIjoiN2QxMzc4ZDAtN2FjNC00MjVmLTk0NjgtMmZhNzZjYTFlNTFlIiwiaWF0IjoxNzk2NDM3OTI1LCJleHAiOjE3OTY0NDUxMjUsInVzZXJuYW1lIjoibWVsaW5kYSIsInJvbGUiOiJ1c2VyIiwiaXNfYWRtaW4iOmZhbHNlfQ.oEF_5h9xVusvfXd0KPeWi2zlG-022Fh5ZandFTDdsMQ"}
+
+
+
+    curl -i -s -X POST "https://media-info-api.onrender.com/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"melinda\", \"password\": \"winston\"}"
+
+
+
+3.	Create media – POST /media (or your core create endpoint)
+
+    curl -i -X POST "http://localhost:5000/media" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMiIsImp0aSI6IjUxZjVlNjE1LWYzMjItNGJhMC1hZjc3LTgxNTNmNzMyYjQ2NCIsImlhdCI6MTc5NjQ1NjkyOCwiZXhwIjoxNzk2NDY0MTI4LCJ1c2VybmFtZSI6Im1lbGluZGEiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.frvT0ODl0-yXbQXgvJx9nsNAs4znBcFpczY0SGZndo4" -d '{
+                    "title": "Melinda Movie 1",
+                    "type": "movie",
+                    "year": 2020
+                  }'
+    HTTP/1.1 201 CREATED
+    Server: gunicorn
+    Date: Sat, 05 Dec 2026 07:52:34 GMT
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 596
+
+    {
+      "id": 54,
+      "type": "movie",
+      "title": "Melinda Movie 1",
+      "year": 2020,
+      "duration": null,
+      "certificate": null,
+      "genres": null,
+      "description": null,
+      "imdb_id": null,
+      "tmdb_id": null,
+      "wiki_id": null,
+      "user_id": 12,
+      "catalog_id": 54,
+      "catalog": {
+        "id": 54,
+        "media_id": 54,
+        "date_created": "Sat, 05 Dec 2026 07:52:34 GMT",
+        "date_archived": null,
+        "location": null,
+        "label": null,
+        "file_media": null,
+        "file_media_nfo": null,
+        "file_media_img": null,
+        "path_media_rel": null,
+        "path_media_sub": null,
+        "path_media_img": null
+      }
+    }
+
+
+
+    curl -i -X POST "https://media-info-api.onrender.com/media" -H "Content-Type: application/json" -H "Authorization: Bearer "
+
+    -d '{
+        "title": "Melinda First Movie",
+        "type": "movie",
+        "year": 2020
+      }'
+
+4. Get associated catalog for new media (created with media)
+  curl -i -X GET "http://localhost:5000/catalog/53" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMiIsImp0aSI6IjUxZjVlNjE1LWYzMjItNGJhMC1hZjc3LTgxNTNmNzMyYjQ2NCIsImlhdCI6MTc5NjQ1NjkyOCwiZXhwIjoxNzk2NDY0MTI4LCJ1c2VybmFtZSI6Im1lbGluZGEiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.frvT0ODl0-yXbQXgvJx9nsNAs4znBcFpczY0SGZndo4"
+  HTTP/1.1 200 OK
+  Server: Werkzeug/3.1.9 Python/3.14.8
+  Date: Sat, 05 Dec 2026 02:34:19 GMT
+  Content-Type: application/json
+  Content-Length: 249
+  Connection: close
+
+  {"id":53,"media_id":53,"date_created":"Sat, 05 Dec 2026 02:33:04 GMT","date_archived":null,"location":null,"label":null,"file_media":null,"file_media_nfo":null,"file_media_img":null,"path_media_rel":null,"path_media_sub":null,"path_media_img":null}
+
+
+
+    curl -i -X POST "http://localhost:5000/media" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMiIsImp0aSI6IjUxZjVlNjE1LWYzMjItNGJhMC1hZjc3LTgxNTNmNzMyYjQ2NCIsImlhdCI6MTc5NjQ1NjkyOCwiZXhwIjoxNzk2NDY0MTI4LCJ1c2VybmFtZSI6Im1lbGluZGEiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.frvT0ODl0-yXbQXgvJx9nsNAs4znBcFpczY0SGZndo4" -d '{
+                "title": "Melinda Movie 1",
+                "type": "movie",
+                "year": 2020
+              }'

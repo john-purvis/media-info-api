@@ -151,6 +151,8 @@ def create_app(config_name=None):
     if DEBUG:
         print("Swagger docs registered")
 
+    print("Flask app created successfully")
+
     @media_app.teardown_appcontext
     def close_db(exception: Exception):
         from flask import g

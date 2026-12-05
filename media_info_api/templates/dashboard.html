@@ -23,10 +23,10 @@
                 <span id="admin-badge" class="hidden text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                     Loading...
                 </span>
-                <button onclick="logout()" class="hidden text-sm bg-slate-800 hover:bg-rose-600/90 text-slate-200 hover:text-white px-4 py-2 rounded-lg transition">
+                <button id="logout-btn" onclick="logout()" class="hidden text-sm bg-slate-800 hover:bg-rose-600/90 text-slate-200 hover:text-white px-4 py-2 rounded-lg transition">
                     Logout
                 </button>
-                <button onclick="login('admin', 'g0dM0d3')" class="text-sm bg-slate-800 hover:bg-rose-600/90 text-slate-200 hover:text-white px-4 py-2 rounded-lg transition">
+                <button id="login-btn" onclick="login('admin', 'g0dM0d3')" class="text-sm bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white px-4 py-2 rounded-lg transition">
                     Login
                 </button>
             </div>
@@ -95,11 +95,29 @@
     </main>
 
     <script>
+        function setAuthUI(isLoggedIn) {
+            const loginBtn = document.getElementById("login-btn");
+            const logoutBtn = document.getElementById("logout-btn");
+            const adminBadge = document.getElementById("admin-badge");
+
+            if (isLoggedIn) {
+                loginBtn.classList.add("hidden");
+                logoutBtn.classList.remove("hidden");
+                adminBadge.classList.remove("hidden");
+            } else {
+                loginBtn.classList.remove("hidden");
+                logoutBtn.classList.add("hidden");
+                adminBadge.classList.add("hidden");
+            }
+        }
+    </script>
+    <script>
         async function loadDashboard() {
             const token = localStorage.getItem("access_token");
             const errorBanner = document.getElementById("error-banner");
 
             if (!token) {
+                setAuthUI(false);
                 errorBanner.textContent = "No access token found in localStorage. Please log in first.";
                 errorBanner.classList.remove("hidden");
                 return;
@@ -112,10 +130,13 @@
                 const data = await res.json();
 
                 if (!res.ok) {
+                    setAuthUI(false);
                     errorBanner.textContent = `Access Denied (${res.status}): ${data.error}`;
                     errorBanner.classList.remove("hidden");
                     return;
                 }
+
+                setAuthUI(true);
 
                 // Populate UI with verified JWT claims
                 document.getElementById("welcome-header").textContent = `Welcome back, ${data.username}`;
@@ -149,30 +170,41 @@
         }
 
         async function login(username, password) {
-            const response = await fetch('http://127.0.0.1:5000/login', {
-                method: 'POST',
-                headers: {
-                'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ "username": username, "password": password }),
-            });
+            const errorBanner = document.getElementById("error-banner");
 
-            if (!response.ok) {
-                // Handle 400 (Bad Request) or 401 (Invalid Credentials)
-                const errorData = await response.json();
-                throw new Error(errorData.message || 'Login failed');
+            try {
+                const response = await fetch('http://127.0.0.1:5000/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ "username": username, "password": password }),
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Login failed');
+                }
+
+                const data = await response.json();
+
+                // Save the token (adjust key name if your API returns access_token vs token)
+                localStorage.setItem("access_token", data.access_token);
+
+                // Hide any previous error and switch Login -> Logout
+                errorBanner.classList.add("hidden");
+                setAuthUI(true);
+
+                // Load the dashboard stats right away
+                await loadDashboard();
+            } catch (err) {
+                errorBanner.textContent = err.message;
+                errorBanner.classList.remove("hidden");
             }
-
-            const data = await response.json();
-
-            // Save the token (assuming the API returns { access_token: "..." })
-            localStorage.setItem('access_token', data.access_token);
-
-            // Redirect to protected dashboard or profile page
-            window.location.href = '/dashboard';
         }
 
-        loadDashboard();
+        // Load dashboard stats on page load
+        window.addEventListener("DOMContentLoaded", loadDashboard);
     </script>
 </body>
 </html>

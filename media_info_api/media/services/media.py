@@ -10,67 +10,118 @@ from media_info_api.media.models.catalog import Catalog
 from media_info_api.media.models.media import Media
 
 # media services =============================================================
+# def s_media_create(data):
+#     try:
+#         # 1. Insert the first record with the foreign key left as None (NULL)
+#         new_media = Media(
+#             # id          = data.get("id", None), \
+#             # catalog_id  = data.get("catalog_id", None), \
+#             catalog_id  = None, \
+#             user_id     = data.get("user_id", None), \
+#             type        = data.get("type", None), \
+#             title       = data.get("title", None), \
+#             year        = data.get("year", None), \
+#             duration    = data.get("duration", None), \
+#             certificate = data.get("certificate", None), \
+#             genres      = data.get("genres", None), \
+#             description = data.get("description", None), \
+#             imdb_id     = data.get("imdb_id", None), \
+#             tmdb_id     = data.get("tmdb_id", None), \
+#             wiki_id     = data.get("wiki_id", None)
+#         )
+#         media_db.session.add(new_media)
+
+#         # 2. Flush sends the INSERT to the DB and populates new_catalog.id
+#         media_db.session.flush()
+
+#         # 3. Use the newly generated ID for the second record
+#         new_catalog = Catalog(
+#             # id             = data.get("id", None), \
+#             # media_id       = data.get("media_id", None), \
+#             media_id       = new_media.id, \
+#             # date_created   = data.get("date_created", None), \
+#             # date_archived  = data.get("date_archived", None), \
+#             location       = data.get("location", None), \
+#             label          = data.get("label", None), \
+#             file_media     = data.get("file_media", None), \
+#             file_media_nfo = data.get("file_media_nfo", None), \
+#             file_media_img = data.get("file_media_img", None), \
+#             path_media_rel = data.get("path_media_rel", None), \
+#             path_media_sub = data.get("path_media_sub", None), \
+#             path_media_img = data.get("path_media_img", None)
+#         )
+#         media_db.session.add(new_catalog)
+
+#         # 4. Flush sends the INSERT to the DB and populates new_media.id
+#         media_db.session.flush()
+
+#         # 5. Assign the second ID back to the first record
+#         new_media.catalog_id = new_catalog.id
+
+#         # 6. Commit executes the final UPDATE and saves everything atomically
+#         media_db.session.commit()
+#     except IntegrityError as ie:
+#         media_db.session.rollback()
+#         if "catalog.media_id" in ie._message():
+#             return False, f"a catalog already exists for media id: {new_media.id} - contact support"
+#         else:
+#             return False, "media with that title already exists"
+#     except Exception as e:  # noqa: BLE001, RUF100
+#          return False, f"{e._message()}"
+
+#     return True, media_to_dict(new_media)
+#     # return True, join_with_media(media_to_dict(new_media), catalog_to_dict(new_catalog))
+
 def s_media_create(data):
     try:
-        # 1. Insert the first record with the foreign key left as None (NULL)
         new_media = Media(
-            # id          = data.get("id", None), \
-            # catalog_id  = data.get("catalog_id", None), \
-            catalog_id  = None, \
-            user_id     = data.get("user_id", None), \
-            type        = data.get("type", None), \
-            title       = data.get("title", None), \
-            year        = data.get("year", None), \
-            duration    = data.get("duration", None), \
-            certificate = data.get("certificate", None), \
-            genres      = data.get("genres", None), \
-            description = data.get("description", None), \
-            imdb_id     = data.get("imdb_id", None), \
-            tmdb_id     = data.get("tmdb_id", None), \
-            wiki_id     = data.get("wiki_id", None)
+            user_id     = data.get("user_id"),
+            type        = data.get("type"),
+            title       = data.get("title"),
+            year        = data.get("year"),
+            duration    = data.get("duration"),
+            certificate = data.get("certificate"),
+            genres      = data.get("genres"),
+            description = data.get("description"),
+            imdb_id     = data.get("imdb_id"),
+            tmdb_id     = data.get("tmdb_id"),
+            wiki_id     = data.get("wiki_id"),
+            catalog     = Catalog(
+                user_id        = data.get("user_id"),
+                location       = data.get("location"),
+                label          = data.get("label"),
+                file_media     = data.get("file_media"),
+                file_media_nfo = data.get("file_media_nfo"),
+                file_media_img = data.get("file_media_img"),
+                path_media_rel = data.get("path_media_rel"),
+                path_media_sub = data.get("path_media_sub"),
+                path_media_img = data.get("path_media_img")
+            )
         )
+
         media_db.session.add(new_media)
-
-        # 2. Flush sends the INSERT to the DB and populates new_catalog.id
-        media_db.session.flush()
-
-        # 3. Use the newly generated ID for the second record
-        new_catalog = Catalog(
-            # id             = data.get("id", None), \
-            # media_id       = data.get("media_id", None), \
-            media_id       = new_media.id, \
-            # date_created   = data.get("date_created", None), \
-            # date_archived  = data.get("date_archived", None), \
-            location       = data.get("location", None), \
-            label          = data.get("label", None), \
-            file_media     = data.get("file_media", None), \
-            file_media_nfo = data.get("file_media_nfo", None), \
-            file_media_img = data.get("file_media_img", None), \
-            path_media_rel = data.get("path_media_rel", None), \
-            path_media_sub = data.get("path_media_sub", None), \
-            path_media_img = data.get("path_media_img", None)
-        )
-        media_db.session.add(new_catalog)
-
-        # 4. Flush sends the INSERT to the DB and populates new_media.id
-        media_db.session.flush()
-
-        # 5. Assign the second ID back to the first record
-        new_media.catalog_id = new_catalog.id
-
-        # 6. Commit executes the final UPDATE and saves everything atomically
         media_db.session.commit()
+
     except IntegrityError as ie:
         media_db.session.rollback()
-        if "catalog.media_id" in ie._message():
+        err_msg = str(ie.orig).lower()  # Safer than ie._message() across SQLite and Postgres
+        if "catalog_media_id_key" in err_msg or "catalog.media_id" in err_msg:
             return False, f"a catalog already exists for media id: {new_media.id} - contact support"
-        else:
+        if "media_title_key" in err_msg or "media.title" in err_msg:
             return False, "media with that title already exists"
+        return False, f"Database integrity error: {err_msg}"
+
     except Exception as e:  # noqa: BLE001
-         return False, f"{e._message()}"
+         # This could happen if the database is locked
+        media_db.session.rollback()
+        err_msg = str(e).lower()  # Safer than e._message() across SQLite and Postgres
+        if "database is locked" in err_msg:
+            return False, "database is locked, please try again later"
+        else:
+         return False, f"{err_msg}"
 
     return True, media_to_dict(new_media)
-    # return True, join_with_media(media_to_dict(new_media), catalog_to_dict(new_catalog))
+
 
 def s_media_get(current_user_id_str, current_user_is_admin, media_id):
     current_user_id = int(current_user_id_str)
@@ -178,27 +229,33 @@ def s_media_update(current_user_id_str, current_user_is_admin, media_id, data):
     except IntegrityError as ie:
         media_db.session.rollback()
         # Interrogate the error and report error properly
-        if "NOT NULL constraint" in ie._message():
-            if "user_id" in ie._message():
+        err_msg = str(ie.orig).lower()  # Safer than ie._message() across SQLite and Postgres
+        if "not null constraint" in err_msg:
+            if "user_id" in err_msg:
                 return False, "user_id is required"
-            if "type" in ie._message():
+            if "type" in err_msg:
                 return False, "type is required"
-            if "title" in ie._message():
+            if "title" in err_msg:
                 return False, "title is required"
-        if "UNIQUE constraint" in ie._message():
-            if "title" in ie._message():
+        if "unique constraint" in err_msg:
+            if "title" in err_msg:
                 return False, "media with that title already exists"
-            if "imdb_id" in ie._message():
+            if "imdb_id" in err_msg:
                 return False, "media with that imdb_id already exists"
-            if "tmdb_id" in ie._message():
+            if "tmdb_id" in err_msg:
                 return False, "media with that tmdb_id already exists"
-            if "wiki_id" in ie._message():
+            if "wiki_id" in err_msg:
                 return False, "media with that wiki_id already exists"
-            if "catalog_id" in ie._message():
+            if "catalog_id" in err_msg:
                 return False, "media with that catalog_id already exists"
     except Exception as e:  # noqa: BLE001
          # This could happen if the database is locked
-         return False, f"{e._message()}"
+        media_db.session.rollback()
+        err_msg = str(e).lower()  # Safer than e._message() across SQLite and Postgres
+        if "database is locked" in err_msg:
+            return False, "database is locked, please try again later"
+        else:
+         return False, f"{err_msg}"
 
     return True, media_to_dict(media)
 
@@ -237,8 +294,12 @@ def s_media_delete(current_user_id_str, current_user_is_admin, media_id):
     try:
         media_db.session.commit()
     except Exception as e:  # noqa: BLE001
-         media_db.session.rollback()
-         # This could happen if the database is locked
-         return False, f"{e._message()}"
+        media_db.session.rollback()
+        # This could happen if the database is locked
+        err_msg = str(e)  # Safer than e._message() across SQLite and Postgres
+        if "database is locked" in err_msg:
+            return False, "database is locked, please try again later"
+        else:
+            return False, f"{err_msg}"
 
     return True, "media deleted"

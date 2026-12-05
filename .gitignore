@@ -16,7 +16,7 @@ __pycache__/
 *.db
 
 # Secrets - never commit these
-.env
+.env*
 
 # DB Browser work files
 *.sqbpro

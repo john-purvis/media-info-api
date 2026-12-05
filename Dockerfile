@@ -28,6 +28,7 @@ COPY . .
 EXPOSE 5000
 
 # Run the application using Gunicorn
-# CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "media_info_api:create_app()"]
+# Local development command (uncomment for local development)
 # CMD ["gunicorn", "--bind", "0.0.0.0:5000", "media_info_api:create_app()"]
+# Render deployment command (uncomment for Render deployment)
 CMD flask db upgrade && gunicorn --bind 0.0.0.0:${PORT:-5000} "media_info_api:create_app()"

@@ -54,6 +54,7 @@ def s_user_create(current_user_id, current_user_is_admin, data):
     email = data.get("email")
     phone = data.get("phone")
     is_admin = data.get("is_admin")
+    role = data.get("role")
 
     password_hash = generate_password_hash(password)
 
@@ -63,6 +64,7 @@ def s_user_create(current_user_id, current_user_is_admin, data):
         phone=phone,
         password_hash=password_hash,
         is_admin=is_admin,
+        role=role
     )
     media_db.session.add(user)
 
@@ -70,24 +72,33 @@ def s_user_create(current_user_id, current_user_is_admin, data):
         media_db.session.commit()
     except IntegrityError as ie:
         media_db.session.rollback()
+        err_msg = str(ie.orig).lower()  # Safer than ie._message() across SQLite and Postgres
+        print("CREATE USER ERROR:", err_msg)
         # Investigate the reason for the error and report
-        if "NOT NULL constraint" in ie._message():
-            if "email" in ie._message():
+        if "not null constraint" in err_msg:
+            if "email" in err_msg:
                 return False, "a valid email address is required"
-            if "username" in ie._message():
+            if "username" in err_msg:
                 return False, "a valid username is required"
-            if "phone" in ie._message():
+            if "phone" in err_msg:
                 return False, "a valid phone number is required"
-        if "UNIQUE constraint" in ie._message():
-            if "username" in ie._message():
+        if "unique constraint" in err_msg:
+            if "username" in err_msg:
                 return False, "a user with that username already exists"
-            if "email" in ie._message():
+            if "email" in err_msg:
                 return False, "a user with that email already exists"
-            if "phone" in ie._message():
+            if "phone" in err_msg:
                 return False, "a user with that phone number already exists"
         return False, "an error has occurred - contact the adminstrator"
-    except Exception:  # noqa: BLE001
-        return False, "an error has occurred - contact the adminstrator"
+    except Exception as e:  # noqa: BLE001
+        media_db.session.rollback()
+        # This could happen if the database is locked
+        err_msg = str(e).lower()  # Safer than e._message() across SQLite and Postgres
+        print("CREATE USER ERROR:", err_msg)
+        if "database is locked" in err_msg:
+            return False, "database is locked, please try again later"
+        else:
+            return False, f"{err_msg}"
 
     user = user_to_dict(user)
     if current_user_is_admin is not True:
@@ -196,15 +207,23 @@ def s_user_update(current_user_id_str, current_user_is_admin, user_id, data):
         return True, user
     except IntegrityError as ie:
         media_db.session.rollback()
+        err_msg = str(ie.orig).lower()  # Safer than ie._message() across SQLite and Postgres
+        print("UPDATE USER ERROR:", err_msg)
         # Investigate the reason for the error and report
-        if "email" in ie._message():
+        if "email" in err_msg:
             return False, "a user with that email already exists"
-        if "phone" in ie._message():
+        if "phone" in err_msg:
             return False, "a user with that phone number already exists"
         return False, "an error has occurred - contact the adminstrator"
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
         media_db.session.rollback()
-        return False, "an error has occurred - contact the adminstrator"
+        # This could happen if the database is locked
+        err_msg = str(e).lower()  # Safer than e._message() across SQLite and Postgres
+        print("UPDATE USER ERROR:", err_msg)
+        if "database is locked" in err_msg:
+            return False, "database is locked, please try again later"
+        else:
+            return False, f"{err_msg}"
 
 def s_user_delete(current_user_id_str, current_user_is_admin, user_id):
     current_user_id = int(current_user_id_str)
@@ -238,6 +257,11 @@ def s_user_delete(current_user_id_str, current_user_is_admin, user_id):
     try:
         media_db.session.commit()
         return True, "user deleted"
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
         media_db.session.rollback()
-        return False, "an error has occurred - contact the adminstrator"
+        # This could happen if the database is locked
+        err_msg = str(e).lower()  # Safer than e._message() across SQLite and Postgres
+        if "database is locked" in err_msg:
+            return False, "database is locked, please try again later"
+        else:
+            return False, f"{err_msg}"

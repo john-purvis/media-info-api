@@ -78,9 +78,37 @@ def r_user_create():
         data.pop("password_hash")
 
     # if not admin then cannot create an admin account
-    # just take it out and don't complain
     if not current_user_is_admin:
-        data.pop("is_admin")
+        data["is_admin"] = 0
+        data["role"] = "user"
+    elif current_user_is_admin and "is_admin" in data:
+        if (
+            data["is_admin"] == 1
+            or data["is_admin"] == True
+            or data["is_admin"] == "True"
+        ):
+            data["is_admin"] = 1
+        else:
+            data["is_admin"] = 0
+            data["role"] = "user"
+    elif current_user_is_admin and "is_admin" not in data:
+        data["is_admin"] = 0
+
+    # if not admin then cannot create an admin account
+    # if admin, then role will override is_admin if role is set to "user"
+    if not current_user_is_admin:
+        data["role"] = "user"
+        data["is_admin"] = 0
+    elif current_user_is_admin and "role" in data:
+        if data["role"] == "admin":
+            data["role"] = "admin"
+            data["is_admin"] = 1
+        else:
+            data["role"] = "user"
+            data["is_admin"] = 0
+    elif current_user_is_admin and "role" not in data:
+        data["role"] = "user"
+        data["is_admin"] = 0
 
     if not data["username"] or not data["password"]:
         return jsonify({"error": "username and password required"}), 400
@@ -529,6 +557,12 @@ def r_user_update(user_id):
     if not user_id:
         return jsonify({"error": "nothing to update"}), 400
 
+    if "password_hash" in data:
+        # confuse and/or foil attacker
+        # do not complain or error
+        # just remove it and continue as normal
+        data.pop("password_hash")
+
     if "password" in data and data["password"].strip() == "":
         # but password in blank
         if not current_user_is_admin:
@@ -540,22 +574,38 @@ def r_user_update(user_id):
         data["password_hash"] = generate_password_hash(data["password"])
         data.pop("password")
 
-    if "is_admin" in data:
-        # is_admin is in data to be updated
-        if current_user_is_admin is True:
-            # only update is_admin if current user is admin
-            # do not report the error, just silently fail to update
-            # so as not to give a potential attacker more information
-            if (
-                data["is_admin"] == 1
-                or data["is_admin"] == True
-                or data["is_admin"] == "True"
-            ):
-                data["is_admin"] = True
-            else:
-                data["is_admin"] = False
+    # if not admin then cannot promote to an admin account
+    if not current_user_is_admin:
+        data["is_admin"] = 0
+        data["role"] = "user"
+    elif current_user_is_admin and "is_admin" in data:
+        if (
+            data["is_admin"] == 1
+            or data["is_admin"] == True
+            or data["is_admin"] == "True"
+        ):
+            data["is_admin"] = 1
         else:
-            data.pop("is_admin")
+            data["is_admin"] = 0
+            data["role"] = "user"
+    elif current_user_is_admin and "is_admin" not in data:
+        data["is_admin"] = 0
+
+    # if not admin then cannot promote to an admin account
+    # if admin, then role will override is_admin if role is set to "user"
+    if not current_user_is_admin:
+        data["role"] = "user"
+        data["is_admin"] = 0
+    elif current_user_is_admin and "role" in data:
+        if data["role"] == "admin":
+            data["role"] = "admin"
+            data["is_admin"] = 1
+        else:
+            data["role"] = "user"
+            data["is_admin"] = 0
+    elif current_user_is_admin and "role" not in data:
+        data["role"] = "user"
+        data["is_admin"] = 0
 
     success, data = s_user_update(
         current_user_id_str, current_user_is_admin, user_id, data

@@ -19,8 +19,10 @@ class User(media_db.Model):
     phone = media_db.Column(media_db.Text, nullable=True, unique=False)
     date_created = media_db.Column(media_db.DateTime, nullable=False, server_default=func.now())
 
-    # Optional: access a user's media via user.media_items
+    # Optional: access a user's media via user.media_items (1 User -> Many Media)
     media_items = media_db.relationship("Media", back_populates="user")
+    # Optional: access a user's catalog items via user.catalog_items (1 User -> Many Catalog)
+    catalog_items = media_db.relationship("Catalog", back_populates="user")
 
     @validates("date_created")
     def validate_date_created(self, key, value):
