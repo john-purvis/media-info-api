@@ -6,14 +6,21 @@ services:
       POSTGRES_PASSWORD: g0dM0d3
       POSTGRES_DB: media_info_db
       PGDATABASE: media_info_db
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d media_info_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
   api:
     build: .
     environment:
-      DEBUG: True
+      APP_ENV: production
+      FLASK_ENNV: production
+      DEBUG: False
       DATABASE_URL: postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
       MEDIA_BASE_PATH: /media-data
       JSON_SORT_KEYS: False

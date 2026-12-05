@@ -1658,15 +1658,29 @@ Paginated list endpoint
     Content-Type: application/json
     Content-Length: 140
     Connection: close
-
     {"id":9,"username":"melinda","role":"user","email":"melinda@gmail.com","phone":"5556664444","date_created":"Sat, 05 Dec 2026 02:30:27 GMT"}
 
-
-
     curl -i -s -X POST "https://media-info-api.onrender.com/register" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"melinda\", \"password\": \"winston\", \"email\": \"melinda@gmail.com\", \"phone\": \"5556664444\"}"
-
-
-
+    HTTP/1.1 201 Created
+    Date: Sat, 05 Dec 2026 08:38:31 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: b7e2dd98-e3ab-4507
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a651bc27cb2b53d8-IAD
+    alt-svc: h3=":443"; ma=86400
+    {
+      "id": 9,
+      "username": "melinda",
+      "role": "user",
+      "email": "melinda@gmail.com",
+      "phone": "5556664444",
+      "date_created": "Sat, 05 Dec 2026 08:38:31 GMT"
+    }
 
 2.	Login – POST /auth/login
 
@@ -1680,9 +1694,23 @@ Paginated list endpoint
 
     {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5IiwianRpIjoiN2QxMzc4ZDAtN2FjNC00MjVmLTk0NjgtMmZhNzZjYTFlNTFlIiwiaWF0IjoxNzk2NDM3OTI1LCJleHAiOjE3OTY0NDUxMjUsInVzZXJuYW1lIjoibWVsaW5kYSIsInJvbGUiOiJ1c2VyIiwiaXNfYWRtaW4iOmZhbHNlfQ.oEF_5h9xVusvfXd0KPeWi2zlG-022Fh5ZandFTDdsMQ"}
 
-
-
     curl -i -s -X POST "https://media-info-api.onrender.com/login" -H "accept: application/json" -H "Content-Type: application/json" -d "{ \"username\": \"melinda\", \"password\": \"winston\"}"
+    HTTP/1.1 200 OK
+    Date: Sat, 05 Dec 2026 08:39:04 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    rndr-id: 5765b225-fd09-440d
+    Server: cloudflare
+    vary: Accept-Encoding
+    x-render-origin-server: gunicorn
+    cf-cache-status: DYNAMIC
+    CF-RAY: a651bcf9a90b632c-IAD
+    alt-svc: h3=":443"; ma=86400
+
+    {
+      "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5IiwianRpIjoiMmUzNDE5NTMtOGZiZi00MWJkLWIxMTgtYmZhYmQzMjNlYzQ0IiwiaWF0IjoxNzk2NDU5OTQ0LCJleHAiOjE3OTY0NjcxNDQsInVzZXJuYW1lIjoibWVsaW5kYSIsInJvbGUiOiJ1c2VyIiwiaXNfYWRtaW4iOmZhbHNlfQ.OggRF5Hyv-ax1nadMzgxu4et649PBmGOdfSoDETHx4c"
+    }
 
 
 
@@ -1699,7 +1727,6 @@ Paginated list endpoint
     Connection: close
     Content-Type: application/json
     Content-Length: 596
-
     {
       "id": 54,
       "type": "movie",
@@ -1730,31 +1757,104 @@ Paginated list endpoint
       }
     }
 
-
-
-    curl -i -X POST "https://media-info-api.onrender.com/media" -H "Content-Type: application/json" -H "Authorization: Bearer "
-
-    -d '{
+    curl -i -X POST "https://media-info-api.onrender.com/media" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5IiwianRpIjoiMmUzNDE5NTMtOGZiZi00MWJkLWIxMTgtYmZhYmQzMjNlYzQ0IiwiaWF0IjoxNzk2NDU5OTQ0LCJleHAiOjE3OTY0NjcxNDQsInVzZXJuYW1lIjoibWVsaW5kYSIsInJvbGUiOiJ1c2VyIiwiaXNfYWRtaW4iOmZhbHNlfQ.OggRF5Hyv-ax1nadMzgxu4et649PBmGOdfSoDETHx4c" -d '{
         "title": "Melinda First Movie",
         "type": "movie",
         "year": 2020
       }'
+      HTTP/1.1 201 Created
+      Date: Sat, 05 Dec 2026 08:43:05 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      rndr-id: 769ae0f8-599a-46e8
+      Server: cloudflare
+      vary: Accept-Encoding
+      x-render-origin-server: gunicorn
+      cf-cache-status: DYNAMIC
+      CF-RAY: a651c2e1685ee70d-IAD
+      alt-svc: h3=":443"; ma=86400
+      {
+        "id": 53,
+        "type": "movie",
+        "title": "Melinda First Movie",
+        "year": 2020,
+        "duration": null,
+        "certificate": null,
+        "genres": null,
+        "description": null,
+        "imdb_id": null,
+        "tmdb_id": null,
+        "wiki_id": null,
+        "user_id": 9,
+        "catalog_id": 53,
+        "catalog": {
+          "id": 53,
+          "media_id": 53,
+          "date_created": "Sat, 05 Dec 2026 08:43:05 GMT",
+          "date_archived": null,
+          "location": null,
+          "label": null,
+          "file_media": null,
+          "file_media_nfo": null,
+          "file_media_img": null,
+          "path_media_rel": null,
+          "path_media_sub": null,
+          "path_media_img": null
+        }
+      }
 
 4. Get associated catalog for new media (created with media)
-  curl -i -X GET "http://localhost:5000/catalog/53" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMiIsImp0aSI6IjUxZjVlNjE1LWYzMjItNGJhMC1hZjc3LTgxNTNmNzMyYjQ2NCIsImlhdCI6MTc5NjQ1NjkyOCwiZXhwIjoxNzk2NDY0MTI4LCJ1c2VybmFtZSI6Im1lbGluZGEiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.frvT0ODl0-yXbQXgvJx9nsNAs4znBcFpczY0SGZndo4"
+
+  curl -i -X GET "http://localhost:5000/catalog/54" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMiIsImp0aSI6IjUxZjVlNjE1LWYzMjItNGJhMC1hZjc3LTgxNTNmNzMyYjQ2NCIsImlhdCI6MTc5NjQ1NjkyOCwiZXhwIjoxNzk2NDY0MTI4LCJ1c2VybmFtZSI6Im1lbGluZGEiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.frvT0ODl0-yXbQXgvJx9nsNAs4znBcFpczY0SGZndo4"
   HTTP/1.1 200 OK
   Server: Werkzeug/3.1.9 Python/3.14.8
   Date: Sat, 05 Dec 2026 02:34:19 GMT
   Content-Type: application/json
   Content-Length: 249
   Connection: close
-
-  {"id":53,"media_id":53,"date_created":"Sat, 05 Dec 2026 02:33:04 GMT","date_archived":null,"location":null,"label":null,"file_media":null,"file_media_nfo":null,"file_media_img":null,"path_media_rel":null,"path_media_sub":null,"path_media_img":null}
-
+  {"id":54,"media_id":53,"date_created":"Sat, 05 Dec 2026 02:33:04 GMT","date_archived":null,"location":null,"label":null,"file_media":null,"file_media_nfo":null,"file_media_img":null,"path_media_rel":null,"path_media_sub":null,"path_media_img":null}
 
 
-    curl -i -X POST "http://localhost:5000/media" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMiIsImp0aSI6IjUxZjVlNjE1LWYzMjItNGJhMC1hZjc3LTgxNTNmNzMyYjQ2NCIsImlhdCI6MTc5NjQ1NjkyOCwiZXhwIjoxNzk2NDY0MTI4LCJ1c2VybmFtZSI6Im1lbGluZGEiLCJyb2xlIjoidXNlciIsImlzX2FkbWluIjpmYWxzZX0.frvT0ODl0-yXbQXgvJx9nsNAs4znBcFpczY0SGZndo4" -d '{
-                "title": "Melinda Movie 1",
-                "type": "movie",
-                "year": 2020
-              }'
+  curl -i -X GET "https://media-info-api.onrender.com/catalog/53" -H "accept: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5IiwianRpIjoiMmUzNDE5NTMtOGZiZi00MWJkLWIxMTgtYmZhYmQzMjNlYzQ0IiwiaWF0IjoxNzk2NDU5OTQ0LCJleHAiOjE3OTY0NjcxNDQsInVzZXJuYW1lIjoibWVsaW5kYSIsInJvbGUiOiJ1c2VyIiwiaXNfYWRtaW4iOmZhbHNlfQ.OggRF5Hyv-ax1nadMzgxu4et649PBmGOdfSoDETHx4c"
+  HTTP/1.1 200 OK
+  Date: Sat, 05 Dec 2026 08:52:45 GMT
+  Content-Type: application/json
+  Transfer-Encoding: chunked
+  Connection: keep-alive
+  rndr-id: 1563b080-323a-44fc
+  Server: cloudflare
+  vary: Accept-Encoding
+  x-render-origin-server: gunicorn
+  cf-cache-status: DYNAMIC
+  CF-RAY: a651d1043899ad64-IAD
+  alt-svc: h3=":443"; ma=86400
+  {
+    "id": 53,
+    "media_id": 53,
+    "date_created": "Sat, 05 Dec 2026 08:43:05 GMT",
+    "date_archived": null,
+    "location": null,
+    "label": null,
+    "file_media": null,
+    "file_media_nfo": null,
+    "file_media_img": null,
+    "path_media_rel": null,
+    "path_media_sub": null,
+    "path_media_img": null,
+    "media": {
+      "id": 53,
+      "type": "movie",
+      "title": "Melinda First Movie",
+      "year": 2020,
+      "duration": null,
+      "certificate": null,
+      "genres": null,
+      "description": null,
+      "imdb_id": null,
+      "tmdb_id": null,
+      "wiki_id": null,
+      "user_id": 9,
+      "catalog_id": 53
+    }
+  }

@@ -72,6 +72,28 @@ If you use symmetric signing (the default HS256 in Flask-JWT-Extended), the RFC 
 ```
 (Note: Keep JWT_SECRET_KEY separate from Flask's general SECRET_KEY. Changing JWT_SECRET_KEY immediately invalidates all currently active user tokens and forces everyone to log in again.)
 
+# Get it running
+
+You will need:
+Git
+Docker or Docker Desktop
+Sqlite or Postgres
+
+1. Make a folder on your machine amd "cd" to that folder
+2. Pull a copy from git with "git clone https://github.com/john-purvis/media-info-api.git"
+3. cd media-info-api
+3. Copy .env.example to .env
+4. Edit .env with your values and save
+5. run "docker build -t media-info-api ."
+6. run "docker run --env-file .env -p 5000:5000 --name media-info-api-container -e APP_ENV=development media-info-api"
+7. seed the database
+     a. in a separate terminal run "docker ps" and get your web container name like "media-info-api-container"
+     b. docker exec -it <web_container_name_or_id> flask --app media_info_api seed-db --reset
+
+docker exec -it media-info-api-container flask --app media_info_api seed-db --reset
+
+
+
 ## Migrations
 
 ### SQLite and PostgreSQL
@@ -146,7 +168,6 @@ flask db upgrade
 
 "logged in only" (Bearer <Authkey> required)
 
-
 ## Status codes
 
 | Status | Meaning |
@@ -161,7 +182,6 @@ flask db upgrade
 | 429 | Too Many Requests |
 | 500 | Internal Server Error |
 
-
 ## Try it
 
 An authorization key is obtained via successful login and then must be included as
@@ -171,7 +191,7 @@ An authorization key is obtained via successful login and then must be included 
 
 Display the API landing page:
 ```
-curl -i -X GET http://127.0.0.1:5000/
+curl -i -X GET https://media-info-api.onrender.com/
 ```
 EXPECT:
      200 OK with html file contents
@@ -180,7 +200,7 @@ EXPECT:
 
 Display the API docs:
 ```
-curl -i -X GET http://127.0.0.1:5000/apidocs/
+curl -i -X GET https://media-info-api.onrender.com/apidocs/
 ```
 EXPECT:
      200 OK with html doc contents
@@ -189,7 +209,7 @@ EXPECT:
 
 Register (create a user):
 ```
-curl -i -X POST http://127.0.0.1:5000/register -H "Content-Type: application/json" \
+curl -i -X POST https://media-info-api.onrender.com/register -H "Content-Type: application/json" \
      -d "{'username': 'testuser', 'password': 'test', 'email': 'test@testytester.com', 'phone': '5558675309'}"
 ```
 EXPECT:
@@ -199,7 +219,7 @@ EXPECT:
 
 Login to obtain a JWT token (used in following methods):
 ```
-curl -i -X POST http://127.0.0.1:5000/login -H "Content-Type: application/json" \
+curl -i -X POST https://media-info-api.onrender.com/login -H "Content-Type: application/json" \
      -d "{'username': 'testuser', 'password': 'test'}"
 ```
 EXPECT:
@@ -211,7 +231,7 @@ EXPECT:
 
 Profile (get current user):
 ```
-curl -i -X GET http://127.0.0.1:5000/profile -H "Content-Type: application/json" \
+curl -i -X GET https://media-info-api.onrender.com/profile -H "Content-Type: application/json" \
      -H "Authorization: Bearer <YOUR_TOKEN_FROM_LOGIN_WITHOUT_QUOTES>'
 ```
 Replace <YOUR_TOKEN_FROM_LOGIN_WITHOUT_QUOTES> with your token returned by login
@@ -224,7 +244,7 @@ EXPECT:
 
 List media:
 ```
-curl -i -X GET http://127.0.0.1:5000/media -H "Content-Type: application/json"
+curl -i -X GET https://media-info-api.onrender.com/media -H "Content-Type: application/json"
 ```
 EXPECT:
      200 OK
@@ -234,11 +254,11 @@ EXPECT:
 
 Create your own media:
 ```
-curl -i -X POST http://127.0.0.1:5000/media -H "Content-Type: application/json" \
+curl -i -X POST https://media-info-api.onrender.com/media -H "Content-Type: application/json" \
      -H "Authorization: Bearer <YOUR_TOKEN_FROM_LOGIN_WITHOUT_QUOTES>"
      -d "{'type': 'movie', 'IMDB_id': 'tt0133093', 'title': 'The Matrix', 'year': '1999', 'description': 'A computer hacker discovers that his life is nothing more than an elaborate simulation run by an evil AI.', 'genres': ['Action', 'Sci-Fi'], 'duration': 8160, 'certificate': 'R', 'location': 'disk', 'date:' '', 'disk': '', 'label': '', 'path': /media/movies/[M-N]/Matrix, The (1999)', 'file': 'The Matrix (1999) [1080P.AMZN.X265.DDP-5.1].mkv'}"
 
-curl -i -X POST http://127.0.0.1:5000/media -H "Content-Type: application/json" \
+curl -i -X POST https://media-info-api.onrender.com/media -H "Content-Type: application/json" \
      -H "Authorization: Bearer <YOUR_TOKEN_FROM_LOGIN_WITHOUT_QUOTES>"
      -d "{'type': 'movie', 'IMDB_id': 'tt4435072', 'title': 'Liger', 'year': '2021', 'description': 'A story about martial arts, dreams and star crossed lovers. Liger is an MMA fighter who trains hard and rises up the ranks with one goal in mind, to fight like his idol, world renowned MMA fighter Mark Anderson and get noticed by him.', 'genres': ['Action', 'Drama', 'Romance'], 'duration': 8400, 'certificate': 'PG-13', 'location': 'backup', 'date:' '20261005', 'disk': '10', 'label': '2026105_10', 'path': '', 'file': ''}"
 ```
@@ -251,7 +271,7 @@ EXPECT:
 
 Get one media item:
 ```
-curl -i -X GET http://127.0.0.1:5000/media/1
+curl -i -X GET https://media-info-api.onrender.com/media/1
 ```
 EXPECT:
      200 with media item in JSON
@@ -259,7 +279,7 @@ EXPECT:
 
 Get one media item (private):
 ```
-curl -i -X GET http://127.0.0.1:5000/media/999
+curl -i -X GET https://media-info-api.onrender.com/media/999
 ```
 EXPECT:
      404 NOT FOUND
@@ -281,7 +301,7 @@ EXPECT:
 
 Delete media item:
 ```
-curl -i -X DELETE http://127.0.0.1:5000/media/2
+curl -i -X DELETE https://media-info-api.onrender.com/media/2
      -H "accept: application/json" \
      -H "Authorization: Bearer <YOUR_TOKEN_FROM_LOGIN_WITHOUT_QUOTES>"
 ```
@@ -293,7 +313,7 @@ EXPECT:
 
 Search media:
 ```
-curl -i -X GET "http://localhost:5000/users" \
+curl -i -X GET "https://media-info-api.onrender.com/users" \
      -H "accept: application/json" \
      -d "{'type': 'movie', 'title': 'Liger', 'year': '2021'}"
 ```
@@ -304,7 +324,7 @@ EXPECT:
 
 ## Swagger Docs
 
-http://localhost:5000/apidocs/
+https://media-info-api.onrender.com/apidocs/
 
 ## Postman
 

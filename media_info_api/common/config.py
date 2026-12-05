@@ -2,6 +2,15 @@ import os
 from pathlib import Path
 
 
+def _normalize_postgres_url(url: str | None) -> str | None:
+    if not url:
+        return None
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+psycopg://", 1)
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return url
+
 class Config:
     JSON_SORT_KEYS = os.environ.get("JSON_SORT_KEYS") == "True"
     SECRET_KEY = os.environ.get("SECRET_KEY")
@@ -11,31 +20,37 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     def _build_db_uri(self, prefix: str) -> str:
+        # look for a database URL with the given prefix (e.g., DEV, TST, PRD)
         db_url = os.getenv(f"{prefix}_DATABASE_URL")
         if not db_url:
+            # look for a database URL without a prefix (e.g., DATABASE_URL)
             db_url = os.getenv("DATABASE_URL")
-        if db_url:
+
+        # what kind of database are we using?
+        if db_url and "postgres" in db_url:
+            # like postgresql+psycopg://admin:g0dM0d3@postgres:5432/media_info_db
+            # or postgresql://admin:PhJqWKe5CSgsfuegXFYTrePugRos1GUJ@dpg-dc8ppiifngtc73c8cs70-a/render_postgres_db_drxu
+            # do we need to call _normalize_postgres_url?
             print("PostgreSQL                       = True")
             print("SQLite                           = False")
             return db_url
-        else:
+        if db_url and "sqlite" in db_url:
+            # like sqlite:///d/media-info-api/media_info_api.db
             print("PostgreSQL                       = False")
-
-        # Falback to SQLite if PostgreSQL is not configured
-        db_name = os.environ.get(f"{prefix}_MEDIA_DATABASE")
-        if not db_name:
-            db_name = os.environ.get("MEDIA_DATABASE")
-
-        if db_name:
+            print("SQLite                           = True")
+            return db_url
+        elif db_url:
+            # like media_info.db
+            print("PostgreSQL                       = False")
             print("SQLite                           = True")
             data_base_path = Path(__file__).resolve().parents[2]
-            return f"sqlite:///{data_base_path / db_name}"
-        else:
-            print("SQLite                           = False")
+            db_url = f"sqlite:///{data_base_path / db_url}"
+            return db_url
 
-        raise RuntimeError("DATABASE_URL (PostgreSQL) or MEDIA_DATABASE (SQLite) environment variable is required")
+        raise RuntimeError("DATABASE_URL (PostgreSQL) environment variable is required")
 
     def _get_media_path(self, prefix: str) -> str:
+        # get the physical media storage path
         path = os.environ.get(f"{prefix}_MEDIA_BASE_PATH")
         if not path:
             path = os.environ.get("MEDIA_BASE_PATH")
@@ -53,6 +68,7 @@ class Config:
             if debug is None:
                 debug = "False"
         return debug == "True"
+
 
 class DevelopmentConfig(Config):
     def __init__(self):
@@ -76,7 +92,7 @@ class ProductionConfig(Config):
 
 
 def get_config(env_name: str | None = None) -> Config:
-    env = (env_name or os.environ.get("FLASK_ENV", "development")).lower()
+    env = (env_name or os.environ.get("APP_ENV", "development")).lower()
 
     config_map = {
         "development": DevelopmentConfig,
